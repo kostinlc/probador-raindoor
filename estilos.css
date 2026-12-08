@@ -357,3 +357,4 @@ body{letter-spacing:.6px}
 .brand{display:inline-flex;align-items:center;gap:10px;letter-spacing:0}
 .brand img{height:17px;width:auto;display:block}
 .brand em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);padding-left:10px;border-left:1px solid var(--line)}
+@media (max-width:370px){.brand em{letter-spacing:.12em;padding-left:8px}.brand{gap:8px}.brand img{height:15px}.tag-proto{display:none}}

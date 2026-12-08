@@ -19,11 +19,11 @@
   .ph{text-align:center}
   .ph b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
   .ph b span{opacity:.6;font-weight:400;letter-spacing:0;text-transform:none}
-  .frame{height:min(780px,calc(100vh - 190px));aspect-ratio:1/2;width:auto;border:10px solid #2a2520;border-radius:38px;overflow:hidden;background:#F2EFEA}
+  .box{position:relative}.frame{width:390px;height:844px;transform-origin:top left;border:10px solid #2a2520;border-radius:38px;overflow:hidden;background:#F2EFEA}
   iframe{width:100%;height:100%;border:0}
   .chg{max-width:860px;margin:12px auto 0;font-size:14px;line-height:1.5;background:#221d18;padding:14px 18px}
   .chg b{color:#ED86B2}
-  @media(max-width:860px){.frame{height:640px}}
+  
 </style>
 </head>
 <body>
@@ -31,8 +31,8 @@
 <p class="sub">Mismas pantallas, lado a lado.</p>
 <div class="tabs" id="tabs"></div>
 <div class="duo">
-  <div class="ph"><b>A · Hito 2 <span>(27 nov)</span></b><div class="frame"><iframe id="a" title="Prototipo A"></iframe></div></div>
-  <div class="ph"><b>Iterado · Examen <span>(10 dic)</span></b><div class="frame"><iframe id="b" title="Prototipo iterado"></iframe></div></div>
+  <div class="ph"><b>A · Hito 2 <span>(27 nov)</span></b><div class="box"><div class="frame"><iframe id="a" title="Prototipo A"></iframe></div></div></div>
+  <div class="ph"><b>Iterado · Examen <span>(10 dic)</span></b><div class="box"><div class="frame"><iframe id="b" title="Prototipo iterado"></iframe></div></div></div>
 </div>
 <p class="chg" id="chg"></p>
 <script>
@@ -55,6 +55,12 @@
   }
   tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ver(+b.dataset.i); });
   ver(0);
+  // escala los celulares (390x844, tamaño real) para que quepan en la pantalla o el proyector
+  function ajustar(){
+    const k = Math.min(1, (innerHeight - 200) / 864, (innerWidth / 2 - 40) / 410);
+    document.querySelectorAll('.frame').forEach(f => { f.style.transform = `scale(${k})`; f.parentNode.style.width = 410 * k + 'px'; f.parentNode.style.height = 864 * k + 'px'; });
+  }
+  addEventListener('resize', ajustar); ajustar();
 </script>
 </body>
 </html>
