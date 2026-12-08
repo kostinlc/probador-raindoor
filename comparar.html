@@ -9,21 +9,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Outfit",Helvetica,sans-serif;background:#15120E;color:#F7F4EF;min-height:100vh;padding:20px}
+  body{font-family:"Outfit",Helvetica,sans-serif;background:#15120E;color:#F7F4EF;min-height:100vh;padding:14px 20px}
   h1{font-size:22px;font-weight:600;text-align:center}
   .sub{text-align:center;font-size:14px;opacity:.7;margin-top:4px}
-  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 12px}
   .tabs button{font:inherit;font-size:13px;font-weight:600;padding:8px 12px;background:none;border:1px solid rgba(247,244,239,.35);color:inherit;cursor:pointer}
   .tabs button[aria-pressed=true]{background:#F7F4EF;color:#15120E}
   .duo{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
   .ph{text-align:center}
   .ph b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
   .ph b span{opacity:.6;font-weight:400;letter-spacing:0;text-transform:none}
-  .frame{width:390px;height:780px;border:10px solid #2a2520;border-radius:38px;overflow:hidden;background:#F2EFEA}
+  .frame{height:min(780px,calc(100vh - 190px));aspect-ratio:1/2;width:auto;border:10px solid #2a2520;border-radius:38px;overflow:hidden;background:#F2EFEA}
   iframe{width:100%;height:100%;border:0}
-  .chg{max-width:860px;margin:18px auto 0;font-size:14px;line-height:1.5;background:#221d18;padding:14px 18px}
+  .chg{max-width:860px;margin:12px auto 0;font-size:14px;line-height:1.5;background:#221d18;padding:14px 18px}
   .chg b{color:#ED86B2}
-  @media(max-width:860px){.frame{width:320px;height:640px}}
+  @media(max-width:860px){.frame{height:640px}}
 </style>
 </head>
 <body>
@@ -36,6 +36,8 @@
 </div>
 <p class="chg" id="chg"></p>
 <script>
+  // para la demo: la versión iterada parte con la cuenta de Cami ya activa (no toca sesiones de testeo)
+  try { if (!localStorage.getItem('probador.cuenta')) localStorage.setItem('probador.cuenta', JSON.stringify({ activa:true, correo:'cami@correo.cl', rut:null, fecha:new Date().toISOString() })); } catch (e) {}
   const V = [
     ['Activar cuenta', 'index.html', 'index.html', '<b>Cambio:</b> sale el 10% (la profesora preguntó por qué existía) y entra un registro real con correo y RUT opcional, con consentimiento, como propone el brief de Raindoor: es lo que une tienda y web.'],
     ['Prenda escaneada', 'prenda.html?p=jeans&t=38', 'prenda.html?p=jeans&t=38', '<b>Cambio:</b> plazo de despacho real (6 a 8 días hábiles, no 3 a 5) y se explica de dónde salen las reseñas y los looks.'],
