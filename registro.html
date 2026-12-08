@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=9">
+<link rel="stylesheet" href="estilos.css?v=10">
 <style>
   body{padding-bottom:40px}
   .wrap{max-width:720px}
@@ -40,7 +40,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <span class="brand"><img src="https://www.raindoor.cl/cdn/shop/files/logo_cafe.png?width=300" alt="Raindoor" width="90" height="18"><em>Probador</em></span>
+    <span class="brand"><img src="img/logo.png" alt="Raindoor" width="90" height="18"><em>Probador</em></span>
     <span class="tag-proto">Equipo</span>
   </div>
 </header>
@@ -55,7 +55,7 @@
       <input id="code" placeholder="Código, ej. P1" maxlength="12" autocomplete="off">
       <button class="btn btn-main" id="start">Empezar</button>
     </div>
-    <p class="warn">Al empezar se borra todo lo guardado en este celular (cuenta, prendas y separadas), para que parta de cero como una clienta nueva.</p>
+    <p class="warn">Al empezar se borra todo lo guardado en este celular (cuenta, prendas, reservas, favoritos, solicitudes y carro), para que parta de cero como una clienta nueva.</p>
   </div>
 
   <div class="panel">
@@ -101,20 +101,28 @@
 </main>
 
 <div class="toast" id="tst" role="status"></div>
-<script src="store.js?v=9"></script>
-<script src="registro.js?v=9"></script>
+<script src="store.js?v=10"></script>
+<script src="registro.js?v=10"></script>
 <script>
   const tst = document.getElementById('tst'); let tt;
   const toast = m => { tst.textContent = m; tst.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => tst.classList.remove('show'), 2400); };
   const NOMBRE = {
     abre_pantalla:'Abre pantalla', escaneo_qr:'Escanea QR', toca:'Toca', sale_de_pantalla:'Sale (tiempo en pantalla)',
     activar:'Activa la cuenta', ahora_no:'«Ahora no»', activar_incompleto:'Intenta activar (incompleto)',
-    elige_talla:'Elige talla', pide_al_probador:'Pide al probador', pide_online:'Pide online', pide_aviso:'Pide aviso',
+    elige_talla:'Elige talla', pide_al_probador:'Pide talla al probador', recibe_en_probador:'Confirma entrega en probador',
+    pide_online:'Agrega talla online al carro', pide_aviso:'Pide aviso de stock',
+    ver_mas_resenas:'Ve más reseñas', ver_combina:'Mira prenda combinada',
     como_le_quedo:'Cuenta cómo le quedó', caja_simulada:'Caja (simulada)', borra_probador:'Borra su probador',
-    web_separa:'Separa desde la web', web_compra_online:'Compra online (web)', web_compra_lo_visto:'Compra lo que vio en tienda',
-    escanea_lo_separado:'Escanea lo que separó', suelta_separada:'Suelta una separada', drop_al_carro:'Drop al carro', drop_aviso:'Drop: avísame'
+    web_separa:'Reserva en tienda (web)', web_compra_online:'Agrega al carro (web)', web_compra_lo_visto:'Agrega lo visto en tienda al carro',
+    web_buscar:'Busca en la web', web_categoria:'Filtra categoría (web)', web_menu:'Abre menú (web)',
+    web_favorito:'Guarda en favoritos', web_quita_favorito:'Quita de favoritos', web_abre_favoritos:'Abre favoritos (header)',
+    web_abre_carro:'Abre carro (header)', fav_al_carro:'Pasa favorito al carro', fav_quitar:'Quita favorito en Mi probador',
+    escanea_lo_separado:'Escanea lo que reservó', suelta_separada:'Cancela una reserva',
+    drop_al_carro:'Drop al carro', drop_quita_carro:'Quita del drop del carro', drop_aviso:'Drop: aviso de stock',
+    carro_quitar:'Quita prenda del carro', carro_cantidad:'Cambia cantidad en el carro',
+    carro_modo_entrega:'Elige modo de entrega', carro_pagar:'Confirma pago simulado'
   };
-  const PANT = { index:'1 Activar', prenda:'2 Prenda', guardado:'3 Guardado', probador:'4 Mi probador', web:'Web', drop:'5 Drop' };
+  const PANT = { index:'1 Activar', prenda:'2 Prenda', guardado:'3 Guardado', probador:'4 Mi probador', web:'Web', drop:'5 Drop', carro:'Carro' };
 
   function pintar() {
     const s = Reg.sesion(), ev = Reg.eventos();
@@ -122,21 +130,22 @@
     const mm = iso => { const d = (new Date(iso).getTime() - t0) / 1000; return Math.floor(d / 60) + ':' + String(Math.floor(d % 60)).padStart(2, '0'); };
     document.getElementById('status').innerHTML = !s ? 'Sin sesión.' :
       `Participante <b>${s.codigo}</b> · desde las ${Probador.hora(s.inicio)} · ${ev.length} registros · ${s.fin ? 'terminada' : '<b>grabando</b>'}`;
-    document.getElementById('log').innerHTML = ev.filter(e => e.ev !== 'toca' || true).map(e =>
+    document.getElementById('log').innerHTML = ev.map(e =>
       `<tr><td class="t">${mm(e.ts)}</td><td>${PANT[e.pag] || e.pag}</td><td class="e">${NOMBRE[e.ev] || e.ev}</td><td>${e.det || ''}</td></tr>`).join('')
       || '<tr><td colspan="4">Todavía no hay nada.</td></tr>';
 
     const has = n => ev.some(e => e.ev === n), first = n => ev.find(e => e.ev === n);
     const seg = n => { const f = first(n); return f ? mm(f.ts) : '—'; };
+    const agregoCarro = has('pide_online') || has('web_compra_online') || has('web_compra_lo_visto') || has('drop_al_carro') || has('fav_al_carro');
     const k = [
       ['H0 · Cuenta', has('activar') ? 'Activó' : has('ahora_no') ? 'Dijo «Ahora no»' : '—', has('activar') ? 'a los ' + seg('activar') : ''],
       ['H1 · Escaneo', ev.filter(e => e.ev === 'escaneo_qr').length + ' escaneos', has('escaneo_qr') ? 'primero a los ' + seg('escaneo_qr') : ''],
-      ['H3 · Talla que no hay', has('pide_online') ? 'La pidió online' : has('pide_al_probador') ? 'La pidió al probador' : '—', has('pide_online') ? 'a los ' + seg('pide_online') : ''],
-      ['H4 · Lo guardado', has('borra_probador') ? 'Borró su probador' : 'No borró', ''],
-      ['H5 · Web', has('abre_pantalla') && ev.some(e => e.pag === 'web') ? 'Entró a la web' : '—', has('web_compra_lo_visto') ? 'compró lo que vio en tienda' : ''],
-      ['H7 · Web → tienda', has('web_separa') ? 'Separó desde la web' : '—', has('escanea_lo_separado') ? 'y la escaneó en tienda' : (has('web_separa') ? 'a los ' + seg('web_separa') : '')],
-      ['Toques totales', ev.filter(e => e.ev === 'toca').length, ''],
-      ['Duración', ev.length ? mm(ev[ev.length - 1].ts) + ' min' : '—', '']
+      ['H3 · Talla que no hay', has('pide_online') ? 'La pidió online' : has('pide_al_probador') ? 'La pidió al probador' : '—', has('pide_online') ? 'a los ' + seg('pide_online') : has('pide_al_probador') ? 'a los ' + seg('pide_al_probador') : ''],
+      ['H4 · Lo guardado', has('borra_probador') ? 'Borró su probador' : 'No borró', has('web_favorito') ? 'guardó favoritos' : ''],
+      ['H5 · Web', ev.some(e => e.pag === 'web') ? 'Entró a la web' : '—', has('web_compra_lo_visto') ? 'agregó lo visto al carro' : has('web_buscar') ? 'usó buscador' : ''],
+      ['H7 · Web → tienda', has('web_separa') ? 'Reservó en tienda' : '—', has('escanea_lo_separado') ? 'y la escaneó en tienda' : (has('web_separa') ? 'a los ' + seg('web_separa') : '')],
+      ['Carro y pago', has('carro_pagar') ? 'Pagó (simulado)' : agregoCarro ? 'Agregó al carro' : '—', has('carro_pagar') ? 'a los ' + seg('carro_pagar') : ''],
+      ['Duración / Toques', ev.length ? mm(ev[ev.length - 1].ts) + ' min' : '—', ev.filter(e => e.ev === 'toca').length + ' toques']
     ];
     document.getElementById('kpis').innerHTML = k.map(([a, b, c]) => `<div class="kpi"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
   }
@@ -159,7 +168,7 @@
   }
   document.getElementById('csv').addEventListener('click', () => {
     const s = Reg.sesion(); if (!s) { toast('No hay sesión'); return; }
-    const csv = '﻿' + filas().map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(';')).join('\n');
+    const csv = '\ufeff' + filas().map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(';')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     a.download = 'testeo-' + s.codigo + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   });

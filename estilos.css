@@ -354,7 +354,72 @@ body.no-cta .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 
 /* v2 · marca Raindoor (tomado de raindoor.cl: Outfit, fondo #F2EFEA, café #4D3311, badge #7D3826, tracking 0.6px) */
 body{letter-spacing:.6px}
-.brand{display:inline-flex;align-items:center;gap:10px;letter-spacing:0}
+.brand{display:inline-flex;align-items:center;gap:10px;letter-spacing:0;text-decoration:none}
 .brand img{height:17px;width:auto;display:block}
 .brand em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);padding-left:10px;border-left:1px solid var(--line)}
+.top .right{display:flex;align-items:center;gap:10px;flex:none}
+.top-cart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;color:var(--ink);text-decoration:none}
+.top-cart svg{width:21px;height:21px}
+.top-cart b{position:absolute;top:1px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--rust);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;line-height:1}
+.screens{flex-wrap:wrap}
+.screens a[href="tienda/"],.screens a[href="carro.html"]{width:auto;padding:0 8px}
+
+/* v2.1 · solicitudes en camino al probador */
+.sol-wrap{margin:14px 16px 0;display:grid;gap:8px}
+.sol-card{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--ink);color:var(--cream);border:1px solid var(--ink)}
+.sol-card img{width:52px;height:66px;object-fit:cover;background:var(--sand);flex:none}
+.sol-card .c{flex:1;min-width:0}
+.sol-card .st{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7BC59A}
+.sol-card .st i{width:7px;height:7px;border-radius:50%;background:#7BC59A;display:inline-block;flex:none}
+.sol-card .t{margin-top:2px;font-size:14px;font-weight:600;color:#fff;line-height:1.25}
+.sol-card .d{margin-top:2px;font-size:12px;color:rgba(247,244,239,.78)}
+.sol-card .act{flex:none;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--cream);border:1px solid rgba(247,244,239,.45);padding:7px 9px;white-space:nowrap}
+.sol-card .act:active{transform:scale(.96)}
+
+/* estado inline en prenda.html al pedir al probador u online */
+.req-status{margin-top:12px;padding:12px 14px;background:var(--ink);color:var(--cream);font-size:13px;line-height:1.4;display:flex;flex-direction:column;gap:8px}
+.req-status .st-line{display:flex;gap:8px;align-items:flex-start}
+.req-status .dot{width:8px;height:8px;border-radius:50%;background:#7BC59A;flex:none;margin-top:5px}
+.req-status b{color:#fff;font-weight:600}
+.req-status a{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cream);border-bottom:1px solid rgba(247,244,239,.65);padding-bottom:2px;text-decoration:none}
+.item{text-decoration:none}
+
+/* v2.1 · 4 tabs en Mi probador sin cortes en 390px */
+.tabs.tabs-4{grid-template-columns:repeat(4,1fr)}
+.tabs.tabs-4 button{height:auto;min-height:52px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;letter-spacing:.03em;line-height:1.15}
+.tabs.tabs-4 button .cnt{font-size:11px;font-weight:500;opacity:.75;letter-spacing:0}
+.row .acts-col{display:flex;flex-direction:column;gap:6px;flex:none;align-items:stretch}
+.row .acts-col .act{text-align:center;padding:7px 10px;white-space:nowrap}
+.row .acts-col .act.primary{background:var(--brown);border-color:var(--brown);color:#F7F4EF}
+.row .acts-col .act.quiet{border-color:var(--line);color:var(--ink-3);font-weight:500}
+.row .order-tag{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;padding:2px 6px;background:var(--cream);border:1px solid var(--line);color:var(--ink)}
+
+/* v2.1 · carro.html */
+.cart-row{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.cart-row img{width:76px;height:96px;object-fit:cover;background:var(--sand);flex:none}
+.cart-row .c{flex:1;min-width:0}
+.cart-row .t{color:var(--ink);font-weight:600;font-size:15px;line-height:1.25}
+.cart-row .d{font-size:13px;margin-top:3px;color:var(--ink-2)}
+.cart-row .p{margin-top:4px;font-size:14px;font-weight:600;color:var(--ink)}
+.cart-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--cream)}
+.qty button{width:34px;height:34px;display:grid;place-items:center;font-size:16px;color:var(--ink)}
+.qty span{min-width:28px;text-align:center;font-size:14px;font-weight:600;color:var(--ink)}
+.del-btn{font-size:12.5px;color:var(--rust);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:4px 2px}
+.ship-opts{display:grid;gap:8px;margin:12px 16px 0}
+.ship-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--cream);border:1px solid var(--line);text-align:left;width:100%}
+.ship-opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ship-opt b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.ship-opt small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
+.ship-opt .cost{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.summary{margin:14px 16px 0;background:var(--cream);border:1px solid var(--line);padding:16px;display:grid;gap:8px;font-size:14px}
+.sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sum-row.total{margin-top:4px;padding-top:10px;border-top:1px solid var(--line);font-size:17px;font-weight:600;color:var(--ink)}
+.sum-note{font-size:12px;color:var(--ink-3);margin-top:2px}
+.order-list{list-style:none;margin:16px 16px 0;background:var(--cream);border:1px solid var(--line);padding:4px 14px}
+.order-list li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.order-list li:last-child{border-bottom:0}
+.order-list img{width:54px;height:68px;object-fit:cover;background:var(--sand);flex:none}
+.order-list b{display:block;color:var(--ink);font-weight:600}
+
 @media (max-width:370px){.brand em{letter-spacing:.12em;padding-left:8px}.brand{gap:8px}.brand img{height:15px}.tag-proto{display:none}}

@@ -15,14 +15,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=9">
+<link rel="stylesheet" href="estilos.css?v=10">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="probador.html"><img src="https://www.raindoor.cl/cdn/shop/files/logo_cafe.png?width=300" alt="Raindoor" width="90" height="18"><em>Probador</em></a>
-    <span class="tag-proto">Simulado</span>
+    <a class="brand" href="probador.html"><img src="img/logo.png" alt="Raindoor" width="90" height="18"><em>Probador</em></a>
+    <div class="right">
+      <a class="top-cart" href="carro.html" aria-label="Tu carro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2.2l2.2 10.5h10.2L20 7H6.4"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+        <b data-cart-badge data-hide-zero hidden>0</b>
+      </a>
+      <span class="tag-proto">Simulado</span>
+    </div>
   </div>
 </header>
 
@@ -69,7 +75,7 @@
     <div class="sec-h"><h3><i class="n">2</i>¿Con qué la combino?</h3></div>
     <div class="sub-h">Completa el look Raindoor</div>
     <div class="combo" id="comboRD"></div>
-    <p class="placeholder-note">Looks armados por el equipo de visual de Raindoor (simulado).</p>
+    <p class="placeholder-note">Looks armados por el equipo de visual de Raindoor (simulado). Toca una prenda para verla.</p>
     <div id="mioWrap" hidden>
       <div class="sub-h">Con lo que ya tienes <small>de tus compras en Raindoor</small></div>
       <div class="combo" id="comboMio"></div>
@@ -84,6 +90,7 @@
       <div id="stock"></div>
       <p class="hint" id="sizeHint">Toca una talla para ver dónde conseguirla.</p>
       <button class="btn btn-out" id="orderBtn" disabled>Elige una talla</button>
+      <div class="req-status" id="reqStatus" hidden></div>
     </div>
   </section>
 
@@ -111,7 +118,7 @@
 
   <footer>Prototipo académico · UAI
     <nav class="screens" aria-label="Pantallas del prototipo">
-      <a href="index.html" data-keep-v>1</a><a href="prenda.html" data-keep-v aria-current="page">2</a><a href="guardado.html" data-keep-v>3</a><a href="probador.html" data-keep-v>4</a><a href="tienda/">Web</a><a href="drop.html" data-keep-v>5</a>
+      <a href="index.html" data-keep-v>1</a><a href="prenda.html" data-keep-v aria-current="page">2</a><a href="guardado.html" data-keep-v>3</a><a href="probador.html" data-keep-v>4</a><a href="tienda/">Web</a><a href="drop.html" data-keep-v>5</a><a href="carro.html">Carro</a>
     </nav>
   </footer>
 </main>
@@ -123,9 +130,9 @@
   </div>
 </div>
 
-<script src="app.js?v=9"></script>
-<script src="store.js?v=9"></script>
-<script src="registro.js?v=9"></script>
+<script src="app.js?v=10"></script>
+<script src="store.js?v=10"></script>
+<script src="registro.js?v=10"></script>
 <script>
   // ================= CATÁLOGO DEL PROTOTIPO (datos simulados) =================
   // stock: [talla, unidades en esta tienda, online disponible]
@@ -146,169 +153,236 @@
                 rating:'4,4', resenas:29, fit:58, tip:'La mayoría dice: calza justo de cintura y un poco suelto de pierna.',
                 stock:[['36',3,1],['38',2,1],['40',1,1],['42',0,1],['44',0,1]] }
   };
-  // prendas que Cami ya compró antes (vienen de "Mi probador › Compraste")
-  const MIS_COMPRAS = [];
 
   const params = new URLSearchParams(location.search);
   // primera vez que escanea: antes le ofrecemos la cuenta (una sola vez)
-  if (!Probador.cuenta()) { location.replace('index.html?next=' + encodeURIComponent('prenda.html' + location.search)); throw new Error('primero activar cuenta'); }
-  const pid = CATALOGO[params.get('p')] ? params.get('p') : 'jeans';
-  const P = CATALOGO[pid];
-  // la talla viene en la etiqueta escaneada (?t=38); si no, la de Cami
-  const tq = (params.get('t') || '').toUpperCase();
-  if (P.stock.some(([x]) => x === tq)) P.talla = tq;
-  const clp = n => '$' + n.toLocaleString('es-CL');
+  if (!Probador.cuenta()) {
+    location.replace('index.html?next=' + encodeURIComponent('prenda.html' + location.search));
+  } else {
+    const pid = CATALOGO[params.get('p')] ? params.get('p') : 'jeans';
+    const P = CATALOGO[pid];
+    // la talla viene en la etiqueta escaneada (?t=38); si no, la de Cami
+    const tq = (params.get('t') || '').toUpperCase();
+    if (P.stock.some(([x]) => x === tq)) P.talla = tq;
+    const clp = n => '$' + n.toLocaleString('es-CL');
 
-  document.title = 'Probador · ' + P.n;
-  document.getElementById('pName').textContent = P.n;
-  document.getElementById('pPrice').textContent = clp(P.precio);
-  document.getElementById('pMeta').textContent = `Escaneaste la etiqueta talla ${P.talla} · Mall Plaza Egaña`;
-  const pImg = document.getElementById('pImg'); pImg.src = P.foto; pImg.alt = P.n;
+    document.title = 'Probador · ' + P.n;
+    document.getElementById('pName').textContent = P.n;
+    document.getElementById('pPrice').textContent = clp(P.precio);
+    document.getElementById('pMeta').textContent = params.get('src') === 'combo'
+      ? `Sugerida para combinar · talla ${P.talla} · Mall Plaza Egaña`
+      : `Escaneaste la etiqueta talla ${P.talla} · Mall Plaza Egaña`;
+    const pImg = document.getElementById('pImg'); pImg.src = P.foto; pImg.alt = P.n;
 
-  // ================= 1 · RESEÑAS =================
-  document.getElementById('rvScore').textContent = P.rating;
-  document.getElementById('rvCount').textContent = `${P.resenas} reseñas`;
-  document.getElementById('rvTip').textContent = P.tip;
-  document.getElementById('fitMark').style.left = P.fit + '%';
+    // ================= 1 · RESEÑAS =================
+    document.getElementById('rvScore').textContent = P.rating;
+    document.getElementById('rvCount').textContent = `${P.resenas} reseñas`;
+    document.getElementById('rvTip').textContent = P.tip;
+    document.getElementById('fitMark').style.left = P.fit + '%';
 
-  // usual = talla que usa normalmente · talla = la que compró
-  const RESENAS = {
-    pant: [
-      { nombre:'Fran',    altura:'1,63', usual:'38', talla:'40', fit:'Justa',     est:4, cuando:'hace 2 semanas', txt:'Muy buena calidad, la tela es gruesa y no se transparenta. Eso sí, tuve que comprar una talla más de lo que soy: en 38 no me cerraba.', foto:'img/clienta-1.jpg' },
-      { nombre:'Jose',    altura:'1,66', usual:'44', talla:'44', fit:'Justa',     est:5, cuando:'hace 1 semana',  txt:'Me queda perfecto de cadera, que siempre es mi problema con los jeans. Pedí mi talla de siempre y calzó.', foto:'img/clienta-2.jpg' },
-      { nombre:'Cata',    altura:'1,74', usual:'36', talla:'36', fit:'Corta',     est:3, cuando:'hace 1 mes',     txt:'Lindo el color, pero si eres alta te va a quedar sobre el tobillo. Lo uso con botines para disimular.', foto:'img/clienta-3.jpg' },
-      { nombre:'Antonia', altura:'1,60', usual:'42', talla:'42', fit:'Justa',     est:5, cuando:'hace 3 días',    txt:'Lo lavé como 5 veces y no ha perdido el color. Al principio está un poco rígido, pero después cede.', foto:'img/clienta-4.jpg' },
-      { nombre:'Vale',    altura:'1,62', usual:'40', talla:'40', fit:'Holgada',   est:4, cuando:'hace 3 semanas', txt:'Me quedó un poco suelto de cintura. Si lo quieres ajustado, yo pediría una talla menos.', foto:'img/clienta-5.jpg' }
-    ],
-    top: [
-      { nombre:'Fran',    altura:'1,63', usual:'S',  talla:'S',  fit:'Justa',     est:5, cuando:'hace 2 semanas', txt:'Pedí mi talla de siempre y quedó perfecta, con espacio para un polerón abajo. La tela se siente firme.', foto:'img/clienta-1.jpg' },
-      { nombre:'Jose',    altura:'1,66', usual:'L',  talla:'XL', fit:'Justa',     est:4, cuando:'hace 1 semana',  txt:'Muy buena calidad, pero es angosta de hombros: tuve que comprar una talla más de lo que soy.', foto:'img/clienta-2.jpg' },
-      { nombre:'Cata',    altura:'1,74', usual:'S',  talla:'S',  fit:'Corta',     est:3, cuando:'hace 1 mes',     txt:'Las mangas me quedan cortas por mi altura. El color sí es igual al de la foto.', foto:'img/clienta-3.jpg' },
-      { nombre:'Antonia', altura:'1,60', usual:'M',  talla:'S',  fit:'Justa',     est:5, cuando:'hace 4 días',    txt:'Viene grande. Yo soy M y la S me quedó perfecta. La uso con todo.', foto:'img/clienta-4.jpg' },
-      { nombre:'Vale',    altura:'1,62', usual:'M',  talla:'M',  fit:'Holgada',   est:4, cuando:'hace 3 semanas', txt:'Me queda suelta, pero me gusta así, más relajada. Si la quieres al cuerpo, baja una talla.', foto:'img/clienta-5.jpg' }
-    ]
-  };
-  const estrellas = n => '★'.repeat(n) + '☆'.repeat(5 - n);
-  document.getElementById('rail').innerHTML = RESENAS[P.tipo].map((r, k) => `
-    <article class="rv"${k > 2 ? ' hidden' : ''}>
-      <div class="rv-top"><span class="stars sm">${estrellas(r.est)}</span><span class="rv-when">${r.cuando}</span></div>
-      <p class="quote">${r.txt}</p>
-      <div class="rv-who"><b>${r.nombre}</b> · mide ${r.altura} m <span class="verif">✓ Compra verificada</span></div>
-      <div class="rv-size">
-        <span>Usa normalmente <b>${r.usual}</b></span>
-        <span>Compró <b>${r.talla}</b></span>
-        <span>Le quedó <b>${r.fit.toLowerCase()}</b></span>
-      </div>
-    </article>`).join('');
-  document.getElementById('rvMore').addEventListener('click', e => {
-    document.querySelectorAll('.rv[hidden]').forEach(x => x.hidden = false);
-    e.currentTarget.hidden = true;
-  });
+    // usual = talla que usa normalmente · talla = la que compró
+    const RESENAS = {
+      pant: [
+        { nombre:'Fran',    altura:'1,63', usual:'38', talla:'40', fit:'Justa',   est:4, cuando:'hace 2 semanas', txt:'Muy buena calidad, la tela es gruesa y no se transparenta. Eso sí, tuve que comprar una talla más de lo que soy: en 38 no me cerraba.' },
+        { nombre:'Jose',    altura:'1,66', usual:'44', talla:'44', fit:'Justa',   est:5, cuando:'hace 1 semana',  txt:'Me queda perfecto de cadera, que siempre es mi problema con los jeans. Pedí mi talla de siempre y calzó.' },
+        { nombre:'Cata',    altura:'1,74', usual:'36', talla:'36', fit:'Corta',   est:3, cuando:'hace 1 mes',     txt:'Lindo el color, pero si eres alta te va a quedar sobre el tobillo. Lo uso con botines para disimular.' },
+        { nombre:'Antonia', altura:'1,60', usual:'42', talla:'42', fit:'Justa',   est:5, cuando:'hace 3 días',    txt:'Lo lavé como 5 veces y no ha perdido el color. Al principio está un poco rígido, pero después cede.' },
+        { nombre:'Vale',    altura:'1,62', usual:'40', talla:'40', fit:'Holgada', est:4, cuando:'hace 3 semanas', txt:'Me quedó un poco suelto de cintura. Si lo quieres ajustado, yo pediría una talla menos.' }
+      ],
+      top: [
+        { nombre:'Fran',    altura:'1,63', usual:'S',  talla:'S',  fit:'Justa',   est:5, cuando:'hace 2 semanas', txt:'Pedí mi talla de siempre y quedó perfecta, con espacio para un polerón abajo. La tela se siente firme.' },
+        { nombre:'Jose',    altura:'1,66', usual:'L',  talla:'XL', fit:'Justa',   est:4, cuando:'hace 1 semana',  txt:'Muy buena calidad, pero es angosta de hombros: tuve que comprar una talla más de lo que soy.' },
+        { nombre:'Cata',    altura:'1,74', usual:'S',  talla:'S',  fit:'Corta',   est:3, cuando:'hace 1 mes',     txt:'Las mangas me quedan cortas por mi altura. El color sí es igual al de la foto.' },
+        { nombre:'Antonia', altura:'1,60', usual:'M',  talla:'S',  fit:'Justa',   est:5, cuando:'hace 4 días',    txt:'Viene grande. Yo soy M y la S me quedó perfecta. La uso con todo.' },
+        { nombre:'Vale',    altura:'1,62', usual:'M',  talla:'M',  fit:'Holgada', est:4, cuando:'hace 3 semanas', txt:'Me queda suelta, pero me gusta así, más relajada. Si la quieres al cuerpo, baja una talla.' }
+      ]
+    };
+    const estrellas = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+    document.getElementById('rail').innerHTML = RESENAS[P.tipo].map((r, k) => `
+      <article class="rv"${k > 2 ? ' hidden' : ''}>
+        <div class="rv-top"><span class="stars sm">${estrellas(r.est)}</span><span class="rv-when">${r.cuando}</span></div>
+        <p class="quote">${r.txt}</p>
+        <div class="rv-who"><b>${r.nombre}</b> · mide ${r.altura} m <span class="verif">✓ Compra verificada</span></div>
+        <div class="rv-size">
+          <span>Usa normalmente <b>${r.usual}</b></span>
+          <span>Compró <b>${r.talla}</b></span>
+          <span>Le quedó <b>${r.fit.toLowerCase()}</b></span>
+        </div>
+      </article>`).join('');
+    document.getElementById('rvMore').addEventListener('click', e => {
+      document.querySelectorAll('.rv[hidden]').forEach(x => x.hidden = false);
+      e.currentTarget.hidden = true;
+      Reg.log('ver_mas_resenas', pid);
+    });
 
-  // ================= 2 · CON QUÉ COMBINA =================
-  const item = (c, tag, cls, msg) => `
-    <button class="item" data-msg="${msg}">
-      <div class="thumb"><span class="where ${cls}">${tag}</span><img src="${c.foto}" alt="${c.n}" loading="lazy"></div>
-      <div class="n">${c.n}</div><div class="p">${c.p}</div>
-    </button>`;
-  const yaTiene = new Set((window.Probador ? Probador.items() : []).filter(i => i.comprado).map(i => i.id));
-  document.getElementById('comboRD').innerHTML = Object.entries(CATALOGO).filter(([k]) => k !== pid && !yaTiene.has(k)).slice(0,3).map(([k,c],i) => {
-    const online = i === 1;
-    return item({ n:c.n, foto:c.foto, p:clp(c.precio) }, online ? 'Online' : 'En esta tienda', online ? 'online' : 'store',
-                `${c.n} · ${online ? 'disponible online' : 'está en esta tienda, pídela en el probador'}`);
-  }).join('');
-  // lo que ya compró (fijas + lo que escaneó y compró, menos esta misma prenda)
-  const compradas = (window.Probador ? Probador.items() : []).filter(i => i.comprado && i.id !== pid)
-    .map(i => ({ n:i.n, foto:i.foto, talla:i.talla, cuando:'Compraste ' + Probador.cuando(i.fecha).toLowerCase() }));
-  document.getElementById('mioWrap').hidden = !compradas.length;
-  document.getElementById('comboMio').innerHTML = [...compradas, ...MIS_COMPRAS].slice(0,3).map(c =>
-    item({ n:c.n, foto:c.foto, p:'Tu talla ' + c.talla }, 'Ya la tienes', 'mine', `${c.n} · ${c.cuando}. ¡Ya la tienes para combinar!`)).join('');
+    // ================= 2 · CON QUÉ COMBINA =================
+    const comboItem = (c, tag, cls, href, cid) => `
+      <a class="item" href="${href}" data-combina="${cid}">
+        <div class="thumb"><span class="where ${cls}">${tag}</span><img src="${Probador.img(c.foto)}" alt="${c.n}" loading="lazy"></div>
+        <div class="n">${c.n}</div><div class="p">${c.p}</div>
+      </a>`;
+    const yaTiene = new Set(Probador.items().filter(i => i.comprado).map(i => i.id));
+    document.getElementById('comboRD').innerHTML = Object.entries(CATALOGO)
+      .filter(([k]) => k !== pid && !yaTiene.has(k))
+      .slice(0, 3)
+      .map(([k, c], i) => {
+        const online = i === 1;
+        return comboItem(
+          { n: c.n, foto: c.foto, p: clp(c.precio) },
+          online ? 'Online' : 'En esta tienda',
+          online ? 'online' : 'store',
+          `prenda.html?p=${k}&t=${c.talla}&src=combo`,
+          k
+        );
+      }).join('');
 
-  document.querySelectorAll('.item').forEach(b => b.addEventListener('click', () => toast(b.dataset.msg)));
+    const compradas = Probador.items()
+      .filter(i => i.comprado && i.id !== pid)
+      .map(i => ({ id: i.id, n: i.n, foto: i.foto, talla: i.talla }));
+    document.getElementById('mioWrap').hidden = !compradas.length;
+    document.getElementById('comboMio').innerHTML = compradas.slice(0, 3).map(c => {
+      const href = CATALOGO[c.id] ? `prenda.html?p=${c.id}&t=${c.talla}&src=combo` : 'probador.html?tab=compraste';
+      return comboItem({ n: c.n, foto: c.foto, p: 'Tu talla ' + c.talla }, 'Ya la tienes', 'mine', href, c.id);
+    }).join('');
 
-  // ================= 3 · ¿HAY MI TALLA? =================
-  const estadoTienda = u => u === 0 ? '<em class="no">Agotada</em>' : u === 1 ? '<em class="low">Queda 1</em>' : `<em class="ok">Quedan ${u}</em>`;
-  document.getElementById('stock').innerHTML = P.stock.map(([t,u,o]) => `
-    <button class="st-row" aria-pressed="false" data-t="${t}" data-u="${u}" data-o="${o}">
-      <b>${t}${t === P.talla ? '<small>Tu etiqueta</small>' : ''}</b>
-      ${estadoTienda(u)}
-      ${o ? '<em class="ok">Disponible</em>' : '<em class="no">Agotada</em>'}
-    </button>`).join('');
+    document.querySelectorAll('.item[data-combina]').forEach(a => a.addEventListener('click', () => {
+      Reg.log('ver_combina', pid + ' → ' + a.dataset.combina);
+    }));
 
-  let talla = null, accion = null;
-  const orderBtn = document.getElementById('orderBtn'), hint = document.getElementById('sizeHint');
-  document.querySelectorAll('.st-row').forEach(b => b.addEventListener('click', e => {
-    document.querySelectorAll('.st-row').forEach(x => x.setAttribute('aria-pressed','false'));
-    b.setAttribute('aria-pressed','true');
-    talla = b.dataset.t; const u = +b.dataset.u, o = +b.dataset.o;
-    if (e && e.isTrusted) Reg.log('elige_talla', pid + ' ' + talla + (u ? ' (hay en tienda)' : o ? ' (solo online)' : ' (agotada)'));
-    orderBtn.disabled = false;
-    if (u > 0) {
-      accion = 'tienda';
-      hint.textContent = `La ${talla} está en esta tienda (${u === 1 ? 'queda 1' : 'quedan ' + u}). Pídela en el probador y te la traen.`;
-      orderBtn.textContent = `Pedir la ${talla} al probador`;
-    } else if (o) {
-      accion = 'online';
-      hint.textContent = `La ${talla} no está en esta tienda, pero sí online. Te llega a tu casa en 6 a 8 días hábiles, o la pides a esta tienda y la retiras aquí.`;
-      orderBtn.textContent = `Pedir la ${talla} online`;
-    } else {
-      accion = 'aviso';
-      hint.textContent = `La ${talla} está agotada en tienda y online.`;
-      orderBtn.textContent = 'Avísame cuando llegue';
+    // ================= 3 · ¿HAY MI TALLA? =================
+    const estadoTienda = u => u === 0 ? '<em class="no">Agotada</em>' : u === 1 ? '<em class="low">Queda 1</em>' : `<em class="ok">Quedan ${u}</em>`;
+    document.getElementById('stock').innerHTML = P.stock.map(([t, u, o]) => `
+      <button class="st-row" aria-pressed="false" data-t="${t}" data-u="${u}" data-o="${o}">
+        <b>${t}${t === P.talla ? '<small>Tu etiqueta</small>' : ''}</b>
+        ${estadoTienda(u)}
+        ${o ? '<em class="ok">Disponible</em>' : '<em class="no">Agotada</em>'}
+      </button>`).join('');
+
+    let talla = null, accion = null;
+    const orderBtn = document.getElementById('orderBtn');
+    const hint = document.getElementById('sizeHint');
+    const reqStatus = document.getElementById('reqStatus');
+
+    function pintarEstadoTalla() {
+      if (!talla) return;
+      if (accion === 'tienda') {
+        const sol = Probador.solicitud(pid, talla);
+        if (sol) {
+          orderBtn.textContent = `Talla ${talla} pedida al probador ✓`;
+          reqStatus.hidden = false;
+          reqStatus.innerHTML = `<div class="st-line"><span class="dot"></span><div><b>La vendedora va en camino</b> con tu talla ${talla} (${sol.tienda}).</div></div><a href="probador.html">Ver estado en Mi probador →</a>`;
+        } else {
+          orderBtn.textContent = `Pedir la ${talla} al probador`;
+          reqStatus.hidden = true;
+        }
+      } else if (accion === 'online') {
+        const enC = Probador.enCarro(pid, talla);
+        orderBtn.textContent = enC ? `Agregar otra ${talla} al carro` : `Pedir la ${talla} online`;
+        if (enC) {
+          reqStatus.hidden = false;
+          reqStatus.innerHTML = `<div class="st-line"><span class="dot"></span><div><b>Talla ${talla} en tu carro online.</b> Plazo estimado: 6 a 8 días hábiles.</div></div><a href="carro.html">Ir al carro (${Probador.carroCount()}) →</a>`;
+        } else {
+          reqStatus.hidden = true;
+        }
+      } else if (accion === 'aviso') {
+        const av = Probador.tieneAviso(pid, talla);
+        orderBtn.textContent = av ? `Aviso activado para la ${talla} ✓` : 'Avísame cuando llegue';
+        if (av) {
+          reqStatus.hidden = false;
+          reqStatus.innerHTML = `<div class="st-line"><span class="dot"></span><div><b>Aviso guardado</b> para talla ${talla} (prototipo simulado). Toca arriba para quitarlo.</div></div>`;
+        } else {
+          reqStatus.hidden = true;
+        }
+      }
     }
-  }));
-  orderBtn.addEventListener('click', () => { Reg.log({ tienda:'pide_al_probador', online:'pide_online', aviso:'pide_aviso' }[accion], pid + ' ' + talla); toast({
-    tienda:`Le avisamos a la vendedora: te lleva la ${talla} al probador (simulado)`,
-    online:`Listo: la ${talla} quedó en tu carro de raindoor.cl. Llega en 6 a 8 días hábiles (simulado)`,
-    aviso:`Te avisamos cuando llegue la ${talla} (simulado)`
-  }[accion]); });
-  // marca de entrada la talla de la etiqueta
-  const mia = document.querySelector(`.st-row[data-t="${P.talla}"]`); if (mia) mia.click();
 
-  // ================= SE GUARDA AL ESCANEAR =================
-  const PRENDA = { id:pid, n:P.n, foto:P.foto, precio:P.precio, talla:P.talla, tienda:'Mall Plaza Egaña' };
-  const nueva = Probador.scan(PRENDA);
-  if (!nueva) Probador.update(pid, { talla:P.talla });
-  const resv = Probador.reserva(pid);
-  if (resv) {
-    const el = document.getElementById('resv'); el.hidden = false;
-    el.innerHTML = `<span class="dot"></span><div><b>Esta es la que separaste en raindoor.cl</b><br>Talla ${resv.talla} · código ${resv.codigo}. Muéstralo en el probador y te la traen.</div>`;
-    Reg.log('escanea_lo_separado', pid);
+    document.querySelectorAll('.st-row').forEach(b => b.addEventListener('click', e => {
+      document.querySelectorAll('.st-row').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      talla = b.dataset.t; const u = +b.dataset.u, o = +b.dataset.o;
+      if (e && e.isTrusted) Reg.log('elige_talla', pid + ' ' + talla + (u ? ' (hay en tienda)' : o ? ' (solo online)' : ' (agotada)'));
+      orderBtn.disabled = false;
+      if (u > 0) {
+        accion = 'tienda';
+        hint.textContent = `La ${talla} está en esta tienda (${u === 1 ? 'queda 1' : 'quedan ' + u}). Pídela al probador y una vendedora te la lleva.`;
+      } else if (o) {
+        accion = 'online';
+        hint.textContent = `La ${talla} no está en esta tienda, pero sí online. Te llega en 6 a 8 días hábiles (despacho o retiro en tienda).`;
+      } else {
+        accion = 'aviso';
+        hint.textContent = `La ${talla} está agotada en tienda y online.`;
+      }
+      pintarEstadoTalla();
+    }));
+
+    orderBtn.addEventListener('click', () => {
+      if (!accion || !talla) return;
+      if (accion === 'tienda') {
+        Probador.pedirAlProbador({ id: pid, n: P.n, foto: P.foto, talla, tienda: 'Mall Plaza Egaña' });
+        Reg.log('pide_al_probador', pid + ' ' + talla);
+        pintarEstadoTalla();
+        toast(`Pedido enviado: la vendedora va en camino con la ${talla}`);
+      } else if (accion === 'online') {
+        Probador.addCarro({ id: pid, n: P.n, foto: P.foto, precio: P.precio, talla, origen: 'probador' });
+        Reg.log('pide_online', pid + ' ' + talla);
+        pintarEstadoTalla();
+        toast(`Talla ${talla} agregada a tu carro ✓`);
+      } else if (accion === 'aviso') {
+        const on = Probador.toggleAviso({ id: pid, n: P.n, talla });
+        Reg.log('pide_aviso', pid + ' ' + talla + (on ? ' activa' : ' quita'));
+        pintarEstadoTalla();
+        toast(on ? `Te avisaremos cuando llegue la ${talla}` : `Aviso de talla ${talla} desactivado`);
+      }
+    });
+
+    // marca de entrada la talla de la etiqueta
+    const mia = document.querySelector(`.st-row[data-t="${P.talla}"]`); if (mia) mia.click();
+
+    // ================= SE GUARDA AL ESCANEAR =================
+    const PRENDA = { id: pid, n: P.n, foto: P.foto, precio: P.precio, talla: P.talla, tienda: 'Mall Plaza Egaña' };
+    const nueva = Probador.scan(PRENDA);
+    if (!nueva) Probador.update(pid, { talla: P.talla });
+    const resv = Probador.reserva(pid);
+    if (resv) {
+      const el = document.getElementById('resv'); el.hidden = false;
+      el.innerHTML = `<span class="dot"></span><div><b>Esta es la que reservaste en raindoor.cl</b><br>Talla ${resv.talla} · código ${resv.codigo}. Muéstralo en el probador y te la traen.</div>`;
+      Reg.log('escanea_lo_separado', pid);
+    }
+    setTimeout(() => toast(resv ? 'La reservaste en la web: te esperaba aquí ✓' : nueva ? 'Quedó guardada en tu probador ✓' : 'Ya la tenías guardada ✓'), 600);
+
+    // ---------- simular caja (solo testeo) ----------
+    const buyBtns = document.querySelectorAll('[data-buy]');
+    function marcarCompra(si) { buyBtns.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.buy === 'si') === si))); }
+    const actual = Probador.get(pid);
+    if (actual && actual.comprado) marcarCompra(true);
+    if (actual && actual.fit) { const fb = document.querySelector(`#fit .seg button[data-f="${actual.fit}"]`); if (fb) fb.setAttribute('aria-pressed', 'true'); }
+    buyBtns.forEach(b => b.addEventListener('click', () => {
+      const si = b.dataset.buy === 'si';
+      Probador.update(pid, { comprado: si }); marcarCompra(si); Reg.log('caja_simulada', pid + (si ? ' compró' : ' no compró'));
+      toast(si ? 'Registrada como compra: aparece en Mi probador › Compraste' : 'No la compró: aparece en la web, en "Lo que viste en tienda"');
+    }));
+
+    // ---------- ¿cómo te quedó? ----------
+    const reaction = document.getElementById('reaction');
+    const textos = {
+      chica: 'Anotado: te quedó chica. Te vamos a sugerir una talla más en este modelo.',
+      justa: '¡Buena! Te quedó justa. Esa es tu talla en este modelo.',
+      grande: 'Anotado: te quedó grande. Te vamos a sugerir una talla menos.'
+    };
+    document.querySelectorAll('#fit .seg button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#fit .seg button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      Probador.update(pid, { fit: b.dataset.f }); Reg.log('como_le_quedo', pid + ' ' + b.dataset.f);
+      reaction.classList.add('hide');
+      setTimeout(() => { reaction.textContent = textos[b.dataset.f]; reaction.classList.remove('hide'); }, 120);
+    }));
+
+    // atajos 1-2-3 con scroll suave
+    document.querySelectorAll('.jump a').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }));
   }
-  setTimeout(() => toast(resv ? 'La separaste en la web: te esperaba aquí ✓' : nueva ? 'Quedó guardada en tu probador ✓' : 'Ya la tenías guardada ✓'), 600);
-
-  // ---------- simular caja (solo testeo) ----------
-  const buyBtns = document.querySelectorAll('[data-buy]');
-  function marcarCompra(si){ buyBtns.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.buy === 'si') === si))); }
-  const actual = Probador.get(pid);
-  if (actual && actual.comprado) marcarCompra(true);
-  if (actual && actual.fit) { const fb = document.querySelector(`#fit .seg button[data-f="${actual.fit}"]`); if (fb) fb.setAttribute('aria-pressed','true'); }
-  buyBtns.forEach(b => b.addEventListener('click', () => {
-    const si = b.dataset.buy === 'si';
-    Probador.update(pid, { comprado: si }); marcarCompra(si); Reg.log('caja_simulada', pid + (si ? ' compró' : ' no compró'));
-    toast(si ? 'Registrada como compra: aparece en Mi probador › Compraste' : 'No la compró: aparece en la web, en "Lo que viste en tienda"');
-  }));
-
-  // ---------- ¿cómo te quedó? ----------
-  const reaction = document.getElementById('reaction');
-  const textos = {
-    chica: 'Anotado: te quedó chica. Te vamos a sugerir una talla más en este modelo.',
-    justa: '¡Buena! Te quedó justa. Esa es tu talla en este modelo.',
-    grande: 'Anotado: te quedó grande. Te vamos a sugerir una talla menos.'
-  };
-  document.querySelectorAll('#fit .seg button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#fit .seg button').forEach(x => x.setAttribute('aria-pressed','false'));
-    b.setAttribute('aria-pressed','true');
-    Probador.update(pid, { fit: b.dataset.f }); Reg.log('como_le_quedo', pid + ' ' + b.dataset.f);
-    reaction.classList.add('hide');
-    setTimeout(() => { reaction.textContent = textos[b.dataset.f]; reaction.classList.remove('hide'); }, 120);
-  }));
-
-  // atajos 1-2-3 con scroll suave
-  document.querySelectorAll('.jump a').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start' });
-  }));
 </script>
 </body>
 </html>

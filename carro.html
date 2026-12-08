@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2EFEA">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Probador">
+<title>Probador · Tu carro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=10">
+<style>
+  body.pagado{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+  .cta .btn-ghost{margin-top:2px}
+  .empty-acts{margin-top:18px;display:grid;gap:8px}
+  .empty-acts .btn{height:46px}
+  .empty-acts .btn-out{margin-top:0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="left">
+      <a class="back" id="backLink" href="probador.html" aria-label="Volver">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <a class="brand" href="probador.html"><img src="img/logo.png" alt="Raindoor" width="90" height="18"><em>Probador</em></a>
+    </div>
+    <span class="tag-proto">Simulado</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- CARRO VACÍO -->
+  <section class="empty-state" id="vacio" hidden>
+    <div class="es-icon" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.2 10.5h10.2L20 7H6.4"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+    </div>
+    <h2>Tu carro está vacío</h2>
+    <p>Lo que agregues desde raindoor.cl, el drop o al pedir una talla online en el probador aparece aquí.</p>
+    <div class="empty-acts">
+      <a class="btn btn-main" href="tienda/">Ir a raindoor.cl</a>
+      <a class="btn btn-out" href="probador.html">Ver mi probador</a>
+    </div>
+  </section>
+
+  <!-- CARRO CON PRENDAS -->
+  <div id="lleno" hidden>
+    <div class="hello">
+      <small>Compra online simulada</small>
+      <h1 id="cartTitle">Tu carro</h1>
+    </div>
+
+    <ul class="list" id="cartList"></ul>
+
+    <section style="padding-top:22px">
+      <div class="sec-h"><h3>¿Cómo lo quieres recibir?</h3><span>6 a 8 días hábiles</span></div>
+      <div class="ship-opts" role="group" aria-label="Modo de entrega">
+        <button class="ship-opt" data-modo="Despacho a domicilio" aria-pressed="true">
+          <div><b>Despacho a domicilio</b><small>Llega en 6 a 8 días hábiles · Gratis sobre $18.990</small></div>
+          <span class="cost" id="costDom">Gratis</span>
+        </button>
+        <button class="ship-opt" data-modo="Retiro en Mall Plaza Egaña" aria-pressed="false">
+          <div><b>Retiro en Mall Plaza Egaña</b><small>Listo para retirar en 6 a 8 días hábiles</small></div>
+          <span class="cost">Gratis</span>
+        </button>
+      </div>
+    </section>
+
+    <section style="padding-top:22px">
+      <div class="sec-h"><h3>Resumen</h3><span>Datos simulados</span></div>
+      <div class="summary">
+        <div class="sum-row"><span>Subtotal</span><span id="sumSub">$0</span></div>
+        <div class="sum-row"><span>Envío</span><span id="sumEnv">Gratis</span></div>
+        <div class="sum-row"><span>Plazo estimado</span><span>6 a 8 días hábiles</span></div>
+        <div class="sum-row total"><span>Total</span><span id="sumTot">$0</span></div>
+        <p class="sum-note" id="sumAcct">Prototipo académico · pago simulado, no se cobra nada real.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- PEDIDO CONFIRMADO -->
+  <div id="confirmado" hidden>
+    <div class="done">
+      <div class="check" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F7F4EF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h1>¡Pedido confirmado!</h1>
+      <p id="confSub">Tu pedido simulado llega en 6 a 8 días hábiles.</p>
+    </div>
+
+    <div class="note"><span class="badge" id="confCode">PED-0000</span><span id="confNote">Plazo estimado: 6 a 8 días hábiles. Tus prendas ya están en Mi probador › Compraste.</span></div>
+
+    <ul class="order-list" id="confItems"></ul>
+
+    <div class="summary">
+      <div class="sum-row"><span>Entrega</span><span id="confModo">Despacho a domicilio</span></div>
+      <div class="sum-row"><span>Plazo</span><span>6 a 8 días hábiles</span></div>
+      <div class="sum-row total"><span>Total pagado (simulado)</span><span id="confTot">$0</span></div>
+      <p class="sum-note">Prototipo académico · UAI · no se realizó ningún cobro real.</p>
+    </div>
+  </div>
+
+  <footer>Prototipo académico · UAI
+    <nav class="screens" aria-label="Pantallas del prototipo">
+      <a href="index.html" data-keep-v>1</a><a href="prenda.html" data-keep-v>2</a><a href="guardado.html" data-keep-v>3</a><a href="probador.html" data-keep-v>4</a><a href="tienda/">Web</a><a href="drop.html" data-keep-v>5</a><a href="carro.html" aria-current="page">Carro</a>
+    </nav>
+  </footer>
+</main>
+
+<div class="cta" id="ctaPagar" hidden>
+  <div class="wrap">
+    <button class="btn btn-main" id="payBtn">Pagar</button>
+    <small>Pago simulado · pasa a Mi probador › Compraste</small>
+  </div>
+</div>
+
+<div class="cta" id="ctaConf" hidden>
+  <div class="wrap">
+    <a class="btn btn-main" href="probador.html?tab=compraste">Ver en Mi probador › Compraste</a>
+    <a class="btn btn-ghost" href="tienda/">Seguir en raindoor.cl</a>
+  </div>
+</div>
+
+<script src="app.js?v=10"></script>
+<script src="store.js?v=10"></script>
+<script src="registro.js?v=10"></script>
+<script>
+  const clp = n => '$' + Number(n || 0).toLocaleString('es-CL');
+  const ORIGEN = {
+    web: 'Desde raindoor.cl',
+    probador: 'Pedida online en el probador',
+    drop: 'Desde el drop anticipado',
+    favoritos: 'Desde tus favoritos'
+  };
+
+  // Botón volver contextual
+  try {
+    if (document.referrer) {
+      const ref = new URL(document.referrer);
+      if (ref.origin === location.origin && !ref.pathname.endsWith('carro.html')) {
+        document.getElementById('backLink').href = document.referrer;
+      }
+    }
+  } catch (e) {}
+
+  let modo = 'Despacho a domicilio';
+
+  function calcularEnvio(subtotal) {
+    if (modo.includes('Retiro') || subtotal >= 18990) return 0;
+    return 3990;
+  }
+
+  function pintar() {
+    const items = Probador.carro();
+    const vacio = document.getElementById('vacio');
+    const lleno = document.getElementById('lleno');
+    const ctaPagar = document.getElementById('ctaPagar');
+
+    if (!items.length) {
+      document.body.classList.add('no-cta');
+      vacio.hidden = false;
+      lleno.hidden = true;
+      ctaPagar.hidden = true;
+      return;
+    }
+
+    document.body.classList.remove('no-cta');
+    vacio.hidden = true;
+    lleno.hidden = false;
+    ctaPagar.hidden = false;
+
+    const totalUnidades = Probador.carroCount();
+    document.getElementById('cartTitle').textContent =
+      totalUnidades === 1 ? 'Tu carro (1 prenda)' : `Tu carro (${totalUnidades} prendas)`;
+
+    document.getElementById('cartList').innerHTML = items.map(it => {
+      const cant = it.cant || 1;
+      return `
+        <li class="cart-row" data-key="${it.key}">
+          <img src="${Probador.img(it.foto)}" alt="${it.n}">
+          <div class="c">
+            <div class="t">${it.n}</div>
+            <div class="d">Talla ${it.talla}${ORIGEN[it.origen] ? ' · ' + ORIGEN[it.origen] : ''}</div>
+            <div class="p">${clp(it.precio * cant)}${cant > 1 ? ` <small style="font-weight:400;color:var(--ink-3)">(${clp(it.precio)} c/u)</small>` : ''}</div>
+            <div class="cart-ctrl">
+              <div class="qty" aria-label="Cantidad">
+                <button type="button" data-delta="-1" aria-label="Quitar uno">−</button>
+                <span>${cant}</span>
+                <button type="button" data-delta="1" aria-label="Agregar uno">+</button>
+              </div>
+              <button type="button" class="del-btn" data-del="1">Quitar</button>
+            </div>
+          </div>
+        </li>`;
+    }).join('');
+
+    const sub = Probador.carroTotal();
+    const env = calcularEnvio(sub);
+    const tot = sub + env;
+    document.getElementById('costDom').textContent = sub >= 18990 ? 'Gratis' : clp(3990);
+    document.getElementById('sumSub').textContent = clp(sub);
+    document.getElementById('sumEnv').textContent = env === 0 ? 'Gratis' : clp(env);
+    document.getElementById('sumTot').textContent = clp(tot);
+    document.getElementById('payBtn').textContent = `Pagar · ${clp(tot)}`;
+
+    const c = Probador.cuenta();
+    document.getElementById('sumAcct').textContent = c && c.activa
+      ? `Pedido simulado para ${c.correo} · sin cobro real.`
+      : 'Prototipo académico · pago simulado, no se cobra nada real.';
+  }
+
+  document.getElementById('cartList').addEventListener('click', e => {
+    const row = e.target.closest('.cart-row');
+    if (!row) return;
+    const key = row.dataset.key;
+    const it = Probador.carro().find(x => x.key === key);
+    if (e.target.closest('[data-del]')) {
+      Probador.quitarCarro(key);
+      Reg.log('carro_quitar', it ? it.n + ' ' + it.talla : key);
+      toast('Quitada del carro');
+      pintar();
+      return;
+    }
+    const db = e.target.closest('[data-delta]');
+    if (db) {
+      const delta = Number(db.dataset.delta);
+      Probador.cambiarCantCarro(key, delta);
+      Reg.log('carro_cantidad', (it ? it.n + ' ' + it.talla : key) + (delta > 0 ? ' +1' : ' -1'));
+      pintar();
+    }
+  });
+
+  document.querySelectorAll('.ship-opt').forEach(b => b.addEventListener('click', () => {
+    modo = b.dataset.modo;
+    document.querySelectorAll('.ship-opt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    Reg.log('carro_modo_entrega', modo);
+    pintar();
+  }));
+
+  document.getElementById('payBtn').addEventListener('click', () => {
+    const sub = Probador.carroTotal();
+    const env = calcularEnvio(sub);
+    const ped = Probador.pagarCarro({ modo, envio: env });
+    if (!ped) return;
+    Reg.log('carro_pagar', `${ped.codigo} ${clp(ped.total)} (${ped.items.length} ítems)`);
+
+    document.getElementById('lleno').hidden = true;
+    document.getElementById('ctaPagar').hidden = true;
+    document.getElementById('confirmado').hidden = false;
+    document.getElementById('ctaConf').hidden = false;
+    document.body.classList.add('pagado');
+
+    const c = Probador.cuenta();
+    document.getElementById('confSub').textContent = c && c.activa
+      ? `Te enviamos el resumen simulado a ${c.correo}. Plazo estimado: ${ped.plazo}.`
+      : `Pedido simulado confirmado. Plazo estimado: ${ped.plazo}.`;
+    document.getElementById('confCode').textContent = ped.codigo;
+    document.getElementById('confModo').textContent = ped.modo;
+    document.getElementById('confTot').textContent = clp(ped.total);
+    document.getElementById('confItems').innerHTML = ped.items.map(it => `
+      <li>
+        <img src="${Probador.img(it.foto)}" alt="${it.n}">
+        <div>
+          <b>${it.n}</b>
+          <span>Talla ${it.talla}${it.cant > 1 ? ' × ' + it.cant : ''} · ${clp(it.precio * (it.cant || 1))}</span>
+        </div>
+      </li>`).join('');
+    scrollTo({ top: 0, behavior: 'smooth' });
+    toast('Pedido confirmado ✓');
+  });
+
+  pintar();
+</script>
+</body>
+</html>

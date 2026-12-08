@@ -15,14 +15,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=9">
+<link rel="stylesheet" href="estilos.css?v=10">
 </head>
 <body class="no-cta">
 
 <header class="top">
   <div class="wrap">
-    <span class="brand"><img src="https://www.raindoor.cl/cdn/shop/files/logo_cafe.png?width=300" alt="Raindoor" width="90" height="18"><em>Probador</em></span>
-    <span class="tag-proto">Simulado</span>
+    <span class="brand"><img src="img/logo.png" alt="Raindoor" width="90" height="18"><em>Probador</em></span>
+    <div class="right">
+      <a class="top-cart" href="carro.html" aria-label="Tu carro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2.2l2.2 10.5h10.2L20 7H6.4"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+        <b data-cart-badge data-hide-zero hidden>0</b>
+      </a>
+      <span class="tag-proto">Simulado</span>
+    </div>
   </div>
 </header>
 
@@ -33,7 +39,10 @@
   </div>
   <div class="acct" id="acct"></div>
 
-  <!-- VACÍO: todavía no escanea nada -->
+  <!-- SOLICITUDES AL PROBADOR ("la vendedora va en camino") -->
+  <div class="sol-wrap" id="solicitudesWrap" hidden></div>
+
+  <!-- VACÍO: todavía no escanea ni guarda nada -->
   <section class="empty-state" id="vacio" hidden>
     <div class="es-icon" aria-hidden="true">
       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM14 14h2v2h-2z"/></svg>
@@ -45,11 +54,12 @@
       <li><i>2</i>Ves con qué combinarla</li>
       <li><i>3</i>Ves si hay tu talla en tienda u online</li>
     </ol>
+    <a class="btn btn-main" style="margin-top:18px;height:46px" href="tienda/">Ir a raindoor.cl</a>
   </section>
 
-  <!-- CON PRENDAS -->
+  <!-- CON PRENDAS / ACTIVIDAD -->
   <div id="lleno" hidden>
-    <div class="mysize">
+    <div class="mysize" id="mySizeBox">
       <div class="lbl">Tu talla</div>
       <div class="vals" id="tallas"></div>
       <div class="from">Según las etiquetas que escaneaste en tienda.</div>
@@ -64,13 +74,15 @@
       <span class="arrow" aria-hidden="true">→</span>
     </a>
 
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" aria-controls="probaste" id="t1">Te probaste</button>
-      <button role="tab" aria-selected="false" aria-controls="separaste" id="t3">Separaste</button>
-      <button role="tab" aria-selected="false" aria-controls="compraste" id="t2">Compraste</button>
+    <div class="tabs tabs-4" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="probaste" id="t1"><span>Probaste</span><span class="cnt" id="c1">(0)</span></button>
+      <button role="tab" aria-selected="false" aria-controls="separaste" id="t3"><span>Reservas</span><span class="cnt" id="c3">(0)</span></button>
+      <button role="tab" aria-selected="false" aria-controls="favoritos" id="t4"><span>Favoritos</span><span class="cnt" id="c4">(0)</span></button>
+      <button role="tab" aria-selected="false" aria-controls="compraste" id="t2"><span>Compraste</span><span class="cnt" id="c2">(0)</span></button>
     </div>
     <ul class="list" id="probaste" role="tabpanel" aria-labelledby="t1"></ul>
     <ul class="list" id="separaste" role="tabpanel" aria-labelledby="t3" hidden></ul>
+    <ul class="list" id="favoritos" role="tabpanel" aria-labelledby="t4" hidden></ul>
     <ul class="list" id="compraste" role="tabpanel" aria-labelledby="t2" hidden></ul>
 
     <button class="link-quiet" id="borrar">Borrar mi probador</button>
@@ -78,87 +90,199 @@
 
   <footer>Prototipo académico · UAI
     <nav class="screens" aria-label="Pantallas del prototipo">
-      <a href="index.html" data-keep-v>1</a><a href="prenda.html" data-keep-v>2</a><a href="guardado.html" data-keep-v>3</a><a href="probador.html" data-keep-v aria-current="page">4</a><a href="tienda/">Web</a><a href="drop.html" data-keep-v>5</a>
+      <a href="index.html" data-keep-v>1</a><a href="prenda.html" data-keep-v>2</a><a href="guardado.html" data-keep-v>3</a><a href="probador.html" data-keep-v aria-current="page">4</a><a href="tienda/">Web</a><a href="drop.html" data-keep-v>5</a><a href="carro.html">Carro</a>
     </nav>
   </footer>
 </main>
 
-<script src="app.js?v=9"></script>
-<script src="store.js?v=9"></script>
-<script src="registro.js?v=9"></script>
+<script src="app.js?v=10"></script>
+<script src="store.js?v=10"></script>
+<script src="registro.js?v=10"></script>
 <script>
-  const items = Probador.items(), reservas = Probador.reservas();
   const esLetra = t => /^[A-Z]+$/.test(t);
-  const c = Probador.cuenta();
-  document.getElementById('acct').innerHTML = c && c.activa
-    ? `<span>Cuenta Raindoor: <b>${c.correo}</b>${c.rut ? ' · RUT para caja ✓' : ''}</span>`
-    : `<span>Sin cuenta: lo guardado vive solo en este celular.</span><a href="index.html">Activar</a>`;
+  const clp = n => '$' + Number(n || 0).toLocaleString('es-CL');
+  const fitTxt = f => f ? ` · Te quedó ${f}` : '';
+  const vacioTab = txt => `<li class="tab-empty">${txt}</li>`;
 
-  if (!items.length && !reservas.length) {
-    document.getElementById('vacio').hidden = false;
-  } else {
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function activarTab(id) {
+    const t = document.getElementById(id) || tabs[0];
+    tabs.forEach(x => {
+      x.setAttribute('aria-selected', String(x === t));
+      document.getElementById(x.getAttribute('aria-controls')).hidden = x !== t;
+    });
+  }
+  tabs.forEach(t => t.addEventListener('click', () => activarTab(t.id)));
+
+  function pintar() {
+    const items = Probador.items();
+    const reservas = Probador.reservas();
+    const favoritos = Probador.favoritos();
+    const solicitudes = Probador.solicitudes();
+
+    const c = Probador.cuenta();
+    document.getElementById('acct').innerHTML = c && c.activa
+      ? `<span>Cuenta Raindoor: <b>${c.correo}</b>${c.rut ? ' · RUT para caja ✓' : ''}</span>`
+      : `<span>Sin cuenta: lo guardado vive solo en este celular.</span><a href="index.html">Activar</a>`;
+
+    // Solicitudes activas al probador
+    const solWrap = document.getElementById('solicitudesWrap');
+    solWrap.hidden = !solicitudes.length;
+    solWrap.innerHTML = solicitudes.map(s => `
+      <div class="sol-card">
+        <img src="${Probador.img(s.foto)}" alt="">
+        <div class="c">
+          <div class="st"><i></i>${s.estado}</div>
+          <div class="t">${s.n}</div>
+          <div class="d">Talla ${s.talla} · ${s.tienda} · ${Probador.hora(s.fecha)}</div>
+        </div>
+        <button class="act" data-done-sol="${s.key}">Ya la recibí</button>
+      </div>`).join('');
+
+    const probadas = items.filter(i => !i.soloOnline);
+    const compradas = items.filter(i => i.comprado);
+
+    if (!probadas.length && !compradas.length && !reservas.length && !favoritos.length && !solicitudes.length) {
+      document.getElementById('vacio').hidden = false;
+      document.getElementById('lleno').hidden = true;
+      return;
+    }
+
+    document.getElementById('vacio').hidden = true;
     document.getElementById('lleno').hidden = false;
 
     // tu talla: la última escaneada de cada tipo
-    const pant = items.find(i => !esLetra(i.talla)), top = items.find(i => esLetra(i.talla));
-    if (!items.length) document.querySelector('.mysize').hidden = true;
+    const pant = probadas.find(i => !esLetra(i.talla));
+    const top = probadas.find(i => esLetra(i.talla));
+    const sizeBox = document.getElementById('mySizeBox');
+    sizeBox.hidden = !(pant || top);
     document.getElementById('tallas').innerHTML =
       (pant ? `<div class="v"><b>${pant.talla}</b><span>Pantalones y faldas</span></div>` : '') +
       (top  ? `<div class="v"><b>${top.talla}</b><span>Tops y chaquetas</span></div>` : '');
 
-    const noCompradas = items.filter(i => !i.comprado), compradas = items.filter(i => i.comprado);
-    if (noCompradas.length) document.getElementById('webTxt').textContent =
-      noCompradas.length === 1 ? 'Te espera 1 prenda en la web' : `Te esperan ${noCompradas.length} prendas en la web`;
+    const noCompradas = probadas.filter(i => !i.comprado);
+    document.getElementById('webTxt').textContent = noCompradas.length
+      ? (noCompradas.length === 1 ? 'Te espera 1 prenda en la web' : `Te esperan ${noCompradas.length} prendas en la web`)
+      : 'Tus prendas te esperan en la web';
 
-    const fitTxt = f => f ? ` · Te quedó ${f}` : '';
-    const fila = (p, conBoton) => `
+    const filaProbada = p => `
       <li class="row">
-        <img src="${p.foto}" alt="">
+        <img src="${Probador.img(p.foto)}" alt="">
         <div class="c">
           <div class="t">${p.n}</div>
           <div class="d">Talla ${p.talla}${fitTxt(p.fit)}</div>
           <div class="when">${Probador.cuando(p.fecha)} · ${p.tienda}</div>
         </div>
-        ${conBoton ? `<a class="act" href="prenda.html?p=${p.id}&t=${p.talla}">Ver</a>` : '<span class="ok-tag">✓</span>'}
+        <a class="act" href="prenda.html?p=${p.id}&t=${p.talla}">Ver</a>
       </li>`;
-    const vacioTab = txt => `<li class="tab-empty">${txt}</li>`;
 
-    document.getElementById('probaste').innerHTML = items.length ? items.map(p => fila(p, true)).join('') : vacioTab('En la tienda, escanea el QR de una etiqueta y aparece aquí.');
-    document.getElementById('compraste').innerHTML = compradas.length
-      ? compradas.map(p => fila(p, false)).join('')
-      : vacioTab('Cuando compres algo en caja, aparece aquí.');
-    document.getElementById('t1').textContent = `Te probaste (${items.length})`;
-    document.getElementById('t2').textContent = `Compraste (${compradas.length})`;
-    document.getElementById('t3').textContent = `Separaste (${reservas.length})`;
-    document.getElementById('separaste').innerHTML = reservas.length ? reservas.map(r => `
+    const filaComprada = p => `
       <li class="row">
-        <img src="${r.foto}" alt="">
+        <img src="${Probador.img(p.foto)}" alt="">
         <div class="c">
-          <div class="t">${r.n}<span class="from-web">Desde la web</span></div>
-          <div class="d">Talla ${r.talla} · te espera en ${r.tienda}</div>
-          <div class="when">Separada hasta el ${new Date(r.hasta).toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short'})} a las ${Probador.hora(r.hasta)}</div>
-          <span class="code">${r.codigo}</span>
+          <div class="t">${p.n}</div>
+          <div class="d">Talla ${p.talla}${p.cant > 1 ? ' × ' + p.cant : ''}${fitTxt(p.fit)}</div>
+          <div class="when">${Probador.cuando(p.fecha)} · ${p.tienda}</div>
+          ${p.pedido ? `<span class="order-tag">${p.pedido} · ${p.plazo || '6 a 8 días hábiles'}</span>` : ''}
         </div>
-        <button class="act" data-cancel="${r.id}">Soltar</button>
-      </li>`).join('') : vacioTab('Lo que separes en raindoor.cl para probártelo en tienda aparece aquí.');
-    document.getElementById('separaste').addEventListener('click', e => {
-      const b = e.target.closest('[data-cancel]'); if (!b) return;
-      Probador.cancelarReserva(b.dataset.cancel); Reg.log('suelta_separada', b.dataset.cancel);
-      toast('Listo, la soltamos'); setTimeout(() => location.reload(), 900);
-    });
-    // si llega desde la web después de separar, abre esa pestaña
-    if (new URLSearchParams(location.search).get('tab') === 'separaste') setTimeout(() => document.getElementById('t3').click(), 0);
+        <span class="ok-tag" aria-label="Comprada">✓</span>
+      </li>`;
 
-    const tabs = [...document.querySelectorAll('[role=tab]')];
-    tabs.forEach(t => t.addEventListener('click', () => {
-      tabs.forEach(x => { x.setAttribute('aria-selected', x === t); document.getElementById(x.getAttribute('aria-controls')).hidden = x !== t; });
-    }));
+    document.getElementById('probaste').innerHTML = probadas.length
+      ? probadas.map(filaProbada).join('')
+      : vacioTab('En la tienda, escanea el QR de una etiqueta y aparece aquí.');
 
-    document.getElementById('borrar').addEventListener('click', () => {
-      Probador.reset(); Reg.log('borra_probador', ''); toast('Listo, tu probador quedó vacío');
-      setTimeout(() => location.reload(), 1000);
-    });
+    document.getElementById('compraste').innerHTML = compradas.length
+      ? compradas.map(filaComprada).join('')
+      : vacioTab('Cuando compres algo en caja u online en el carro, aparece aquí.');
+
+    document.getElementById('separaste').innerHTML = reservas.length
+      ? reservas.map(r => `
+        <li class="row">
+          <img src="${Probador.img(r.foto)}" alt="">
+          <div class="c">
+            <div class="t">${r.n}<span class="from-web">Desde la web</span></div>
+            <div class="d">Talla ${r.talla} · te espera en ${r.tienda}</div>
+            <div class="when">Reservada hasta el ${new Date(r.hasta).toLocaleDateString('es-CL', { weekday:'short', day:'numeric', month:'short' })} a las ${Probador.hora(r.hasta)}</div>
+            <span class="code">${r.codigo}</span>
+          </div>
+          <button class="act" data-cancel="${r.id}">Cancelar</button>
+        </li>`).join('')
+      : vacioTab('Lo que reserves en raindoor.cl para probarte en tienda aparece aquí.');
+
+    document.getElementById('favoritos').innerHTML = favoritos.length
+      ? favoritos.map(f => `
+        <li class="row">
+          <img src="${Probador.img(f.foto)}" alt="">
+          <div class="c">
+            <div class="t">${f.n}</div>
+            <div class="d">${f.precio ? clp(f.precio) : ''}${f.talla ? (f.precio ? ' · ' : '') + 'Talla ' + f.talla : ''}</div>
+            <div class="when">Guardada ${Probador.cuando(f.fecha).toLowerCase()} en raindoor.cl</div>
+          </div>
+          <div class="acts-col">
+            <button class="act primary" data-fav-buy="${f.id}">Al carro</button>
+            <button class="act quiet" data-fav-del="${f.id}">Quitar</button>
+          </div>
+        </li>`).join('')
+      : vacioTab('Toca el corazón en raindoor.cl para guardar tus favoritas aquí.');
+
+    document.getElementById('c1').textContent = `(${probadas.length})`;
+    document.getElementById('c3').textContent = `(${reservas.length})`;
+    document.getElementById('c4').textContent = `(${favoritos.length})`;
+    document.getElementById('c2').textContent = `(${compradas.length})`;
   }
+
+  // Eventos delegados (se registran una sola vez)
+  document.getElementById('solicitudesWrap').addEventListener('click', e => {
+    const b = e.target.closest('[data-done-sol]'); if (!b) return;
+    const sol = Probador.solicitudes().find(s => s.key === b.dataset.doneSol);
+    Probador.cerrarSolicitud(b.dataset.doneSol);
+    Reg.log('recibe_en_probador', sol ? sol.n + ' ' + sol.talla : b.dataset.doneSol);
+    toast('¡Súper! Marcada como recibida en probador');
+    pintar();
+  });
+
+  document.getElementById('separaste').addEventListener('click', e => {
+    const b = e.target.closest('[data-cancel]'); if (!b) return;
+    Probador.cancelarReserva(b.dataset.cancel);
+    Reg.log('suelta_separada', b.dataset.cancel);
+    toast('Reserva cancelada');
+    pintar();
+  });
+
+  document.getElementById('favoritos').addEventListener('click', e => {
+    const buy = e.target.closest('[data-fav-buy]');
+    if (buy) {
+      const f = Probador.favoritos().find(x => x.id === buy.dataset.favBuy);
+      if (!f) return;
+      Probador.addCarro({ id: f.id, n: f.n, foto: f.foto, precio: f.precio, talla: f.talla || '38', origen: 'favoritos' });
+      Reg.log('fav_al_carro', f.n + ' ' + (f.talla || ''));
+      toast('Agregada a tu carro ✓');
+      return;
+    }
+    const del = e.target.closest('[data-fav-del]');
+    if (del) {
+      const f = Probador.favoritos().find(x => x.id === del.dataset.favDel);
+      Probador.quitarFavorito(del.dataset.favDel);
+      Reg.log('fav_quitar', f ? f.n : del.dataset.favDel);
+      toast('Quitada de favoritos');
+      pintar();
+    }
+  });
+
+  document.getElementById('borrar').addEventListener('click', () => {
+    Probador.reset();
+    Reg.log('borra_probador', '');
+    toast('Listo, tu probador quedó vacío');
+    pintar();
+  });
+
+  pintar();
+  const tabParam = new URLSearchParams(location.search).get('tab');
+  const TAB_MAP = { probaste: 't1', reservas: 't3', separaste: 't3', favoritos: 't4', compraste: 't2' };
+  if (TAB_MAP[tabParam]) activarTab(TAB_MAP[tabParam]);
+
+  addEventListener('pageshow', () => { Probador.syncBadges(); pintar(); });
 </script>
 </body>
 </html>

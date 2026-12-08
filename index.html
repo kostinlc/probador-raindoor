@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=9">
+<link rel="stylesheet" href="estilos.css?v=10">
 <style>
   .cta{padding-top:16px}
   .acc{display:grid;gap:12px}
@@ -36,7 +36,7 @@
 
 <header class="top">
   <div class="wrap">
-    <span class="brand"><img src="https://www.raindoor.cl/cdn/shop/files/logo_cafe.png?width=300" alt="Raindoor" width="90" height="18"><em>Probador</em></span>
+    <span class="brand"><img src="img/logo.png" alt="Raindoor" width="90" height="18"><em>Probador</em></span>
     <span class="tag-proto">Simulado</span>
   </div>
 </header>
@@ -60,7 +60,7 @@
       </div>
       <div class="perk">
         <div class="num">1</div>
-        <div><b>Una sola Raindoor</b><span>Lo que guardas en la web te espera en el probador, y lo de la tienda te espera en la web.</span></div>
+        <div><b>Una sola Raindoor</b><span>Lo que reservas en la web te espera en el probador, y lo de la tienda te espera en la web.</span></div>
       </div>
       <div class="perk">
         <div class="num">48h</div>
@@ -96,7 +96,7 @@
 
   <footer>Prototipo académico · UAI
     <nav class="screens" aria-label="Pantallas del prototipo">
-      <a href="index.html" data-keep-v aria-current="page">1</a><a href="prenda.html" data-keep-v>2</a><a href="guardado.html" data-keep-v>3</a><a href="probador.html" data-keep-v>4</a><a href="tienda/">Web</a><a href="drop.html" data-keep-v>5</a>
+      <a href="index.html" data-keep-v aria-current="page">1</a><a href="prenda.html" data-keep-v>2</a><a href="guardado.html" data-keep-v>3</a><a href="probador.html" data-keep-v>4</a><a href="tienda/">Web</a><a href="drop.html" data-keep-v>5</a><a href="carro.html">Carro</a>
     </nav>
   </footer>
 </main>
@@ -108,9 +108,9 @@
   </div>
 </div>
 
-<script src="app.js?v=9"></script>
-<script src="store.js?v=9"></script>
-<script src="registro.js?v=9"></script>
+<script src="app.js?v=10"></script>
+<script src="store.js?v=10"></script>
+<script src="registro.js?v=10"></script>
 <script>
   // vuelve a la prenda que escaneó (viene en ?next=); si no, al jeans
   const next = new URLSearchParams(location.search).get('next') || 'prenda.html';
@@ -120,6 +120,12 @@
     Probador.setCuenta({ activa: false }); Reg.log('ahora_no', '');
   });
   const correo = document.getElementById('correo'), rut = document.getElementById('rut'), ok = document.getElementById('ok');
+  const prev = Probador.cuenta();
+  if (prev && prev.activa && prev.correo) {
+    correo.value = prev.correo;
+    if (prev.rut) rut.value = prev.rut;
+    ok.checked = true;
+  }
   document.getElementById('activar').addEventListener('click', () => {
     const bienCorreo = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo.value.trim());
     correo.classList.toggle('err', !bienCorreo);
