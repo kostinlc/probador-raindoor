@@ -421,5 +421,9 @@ body{letter-spacing:.6px}
 .order-list li:last-child{border-bottom:0}
 .order-list img{width:54px;height:68px;object-fit:cover;background:var(--sand);flex:none}
 .order-list b{display:block;color:var(--ink);font-weight:600}
+.drop-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 16px 0;padding:12px 16px;background:var(--ink);color:var(--cream);text-decoration:none;font-size:13px}
+.drop-strip b{color:#fff;font-weight:600}
+.drop-strip .badge{flex:none}
+.drop-strip .go{font-weight:600;white-space:nowrap}
 
 @media (max-width:370px){.brand em{letter-spacing:.12em;padding-left:8px}.brand{gap:8px}.brand img{height:15px}.tag-proto{display:none}}

@@ -51,6 +51,8 @@
   .ico-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px}
   .ico-btn b{position:absolute;top:-3px;right:-4px;min-width:16px;height:16px;padding:0 4px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;border-radius:999px;display:grid;place-items:center;line-height:1}
   .ico-btn.fav-ico b{background:var(--rust)}
+  .ico-btn.bump{animation:bump .35s ease}
+  @keyframes bump{0%,100%{transform:scale(1)}45%{transform:scale(1.24)}}
   @media (min-width:1000px){
     .hd{height:64px;padding:0 24px}
     .hd .l{flex:0 0 auto}
@@ -187,12 +189,11 @@
       <a class="logo" href="#top" aria-label="Raindoor inicio"><img src="../img/logo.png" alt="Raindoor"></a>
     </div>
     <nav class="nav" aria-label="Principal">
-      <a href="#try">NEW IN</a>
+      <a href="#paraTi">PARA TI</a>
+      <a href="#try" data-try-link>RESERVAR EN TIENDA</a>
       <a class="hot" href="#black">BLACK</a>
-      <a href="#paraTi">SHOP</a>
-      <a href="#categorias">COLLECTIONS</a>
-      <a href="#try">TIENDAS</a>
-      <a class="wine" href="../drop.html">DROPS</a>
+      <a href="#categorias">CATEGORÍAS</a>
+      <a class="wine" href="../drop.html">DROP</a>
       <a href="../probador.html">MI PROBADOR</a>
     </nav>
     <div class="r">
@@ -228,7 +229,7 @@
     <button id="drawerClose" aria-label="Cerrar menú">×</button>
   </div>
   <a href="#paraTi" data-close-drawer>Para ti <small>Tu talla</small></a>
-  <a href="#try" data-close-drawer>Pruébatelo en tienda</a>
+  <a href="#try" data-close-drawer data-try-link>Pruébatelo en tienda</a>
   <a href="#seen" id="drawerSeen" data-close-drawer hidden>Lo que viste en tienda</a>
   <a href="#categorias" data-close-drawer>Categorías</a>
   <a href="#black" data-close-drawer>Black Raindoor <small>Hasta 50%</small></a>
@@ -284,22 +285,22 @@
   <!-- ============ HOME RAINDOOR ============ -->
   <section class="hero">
     <picture>
-      <source media="(min-width:800px)" srcset="https://www.raindoor.cl/cdn/shop/files/01_PPAL_DESK_1.webp">
-      <img src="https://www.raindoor.cl/cdn/shop/files/01_PPAL_MOBILE_7.webp" alt="Campaña Black Raindoor">
+      <source media="(min-width:800px)" srcset="../img/hero-desk.jpg">
+      <img src="../img/hero-mobile.jpg" alt="Campaña Black Raindoor">
     </picture>
     <div class="txt">
       <div class="k">HASTA 50% OFF</div>
       <h2>BLACK RAINDOOR</h2>
-      <a class="shop" href="#black">SHOP NOW</a>
+      <a class="shop" href="#black">VER OFERTAS</a>
     </div>
   </section>
 
   <section class="sec" id="categorias">
     <div class="sec-h"><h3>Categorías Raindoor</h3><button type="button" id="verCatalogo">Ver todo el catálogo</button></div>
     <div class="cats">
-      <button type="button" class="cat" data-cat="pantalones"><img src="https://www.raindoor.cl/cdn/shop/files/CALUGA_PANTS_24991.webp" alt="" loading="lazy"><span>Pantalones Seleccionados</span></button>
-      <button type="button" class="cat" data-cat="tops"><img src="https://www.raindoor.cl/cdn/shop/files/CALUGA_TOPS_40_OFF_dfb1eaf0-449d-46d1-b7f3-fdc6d12c9d4a.webp" alt="" loading="lazy"><span>Blusas, Poleras y Tops</span></button>
-      <button type="button" class="cat" data-cat="faldas"><img src="https://www.raindoor.cl/cdn/shop/files/CALUGA_FALDAS_30_OFF_c662517f-bd53-4edc-a9ff-20e3593cfa31.webp" alt="" loading="lazy"><span>Falda, Short y Vestidos</span></button>
+      <button type="button" class="cat" data-cat="pantalones"><img src="../img/cat-pants.jpg" alt="" loading="lazy"><span>Pantalones Seleccionados</span></button>
+      <button type="button" class="cat" data-cat="tops"><img src="../img/cat-tops.jpg" alt="" loading="lazy"><span>Blusas, Poleras y Tops</span></button>
+      <button type="button" class="cat" data-cat="faldas"><img src="../img/cat-faldas.jpg" alt="" loading="lazy"><span>Falda, Short y Vestidos</span></button>
     </div>
   </section>
 
@@ -329,7 +330,7 @@
       </div>
       <div>
         <b>Raindoor</b>
-        <a href="#try">Reservar en Mall Plaza Egaña</a>
+        <a href="#try" data-try-link>Reservar en Mall Plaza Egaña</a>
         <a href="../drop.html">Drop anticipado</a>
         <a href="../probador.html?tab=favoritos">Mis favoritos</a>
       </div>
@@ -344,7 +345,6 @@
 <script src="../store.js?v=10"></script>
 <script src="../registro.js?v=10"></script>
 <script>
-  const IMG = 'https://www.raindoor.cl/cdn/shop/files/';
   const clp = n => '$' + Number(n || 0).toLocaleString('es-CL');
   const pct = p => '-' + Math.floor((1 - p.ahora / p.antes) * 100) + '%';
   const esLetra = t => /^[A-Z]+$/.test(t);
@@ -354,7 +354,7 @@
     toastEl.textContent = m;
     toastEl.classList.add('show');
     clearTimeout(tt);
-    tt = setTimeout(() => toastEl.classList.remove('show'), 2500);
+    tt = setTimeout(() => toastEl.classList.remove('show'), 2700);
   }
 
   const HEART_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>`;
@@ -365,12 +365,12 @@
   const tallaTop = (scanned.find(i => esLetra(i.talla)) || { talla: 'S' }).talla;
   document.getElementById('sizeChip').textContent = `Tu talla: ${tallaPant} pantalones · ${tallaTop} tops`;
 
-  // ---- Catálogo de la web (datos simulados) ----
+  // ---- Catálogo de la web (datos simulados, 100% imágenes locales) ----
   const paraTi = [
-    { id:'pt0', n:'Pantalón Plisado Denim Indigo', foto:IMG + 'totallook_8534300e-c33e-4efc-b441-4704fd24bd8e.jpg', antes:42990, ahora:24990, talla:tallaPant, cat:'pantalones', stock:'Hay en tu tienda', low:false, why:'Parecido al jean que te probaste', s:['32','34','36','38','40','42','44'] },
-    { id:'pt1', n:'Top Cuadrado Bordado White',    foto:IMG + 'frente_ecbe7113-f6fe-4b82-ae65-341f327331f4.jpg',      antes:39990, ahora:23990, talla:tallaTop,  cat:'tops',       stock:'Quedan 2', low:true,  why:'Combina con tu jean mom',          s:['XXS','XS','S','M','L'] },
-    { id:'pt2', n:'Pantalón Sastrero Balloon',     foto:IMG + 'totallook_56f075c3-e5c8-447b-ac0a-35026252402b.jpg', antes:59990, ahora:34990, talla:tallaPant, cat:'pantalones', stock:'Hay en tu tienda', low:false, why:'Tiro medio, como te gusta',        s:['32','34','36','38','40','42','44'] },
-    { id:'pt3', n:'Top Strapless Panal White',     foto:IMG + 'frente-2_17f32af9-081a-474b-812f-849f0cd9da05.jpg',   antes:39990, ahora:23990, talla:tallaTop,  cat:'tops',       stock:'Hay en tu tienda', low:false, why:'Combina con tu jean mom',          s:['XXS','XS','S','M','L'] }
+    { id:'pt0', n:'Pantalón Plisado Denim Indigo', foto:'img/pt-plisado.jpg',     antes:42990, ahora:24990, talla:tallaPant, cat:'pantalones', stock:'Hay en tu tienda', low:false, why:'Parecido al jean que te probaste', s:['32','34','36','38','40','42','44'] },
+    { id:'pt1', n:'Top Cuadrado Bordado White',    foto:'img/pt-top-bordado.jpg', antes:39990, ahora:23990, talla:tallaTop,  cat:'tops',       stock:'Quedan 2', low:true,  why:'Combina con tu jean mom',          s:['XXS','XS','S','M','L'] },
+    { id:'pt2', n:'Pantalón Sastrero Balloon',     foto:'img/pt-sastrero.jpg',    antes:59990, ahora:34990, talla:tallaPant, cat:'pantalones', stock:'Hay en tu tienda', low:false, why:'Tiro medio, como te gusta',        s:['32','34','36','38','40','42','44'] },
+    { id:'pt3', n:'Top Strapless Panal White',     foto:'img/pt-strapless.jpg',   antes:39990, ahora:23990, talla:tallaTop,  cat:'tops',       stock:'Hay en tu tienda', low:false, why:'Combina con tu jean mom',          s:['XXS','XS','S','M','L'] }
   ];
 
   const BASE = [
@@ -406,10 +406,17 @@
   function syncReservaButtons() {
     document.querySelectorAll('[data-res-id]').forEach(b => {
       const ya = !!Probador.reserva(b.dataset.resId);
-      b.textContent = ya ? 'Reservada en tienda ✓' : 'Reservar en tienda';
+      b.textContent = ya ? 'Reservada ✓ · Ver código' : 'Reservar en tienda';
       b.classList.toggle('done', ya);
       b.classList.toggle('main', !ya);
     });
+  }
+
+  function bump(el) {
+    if (!el) return;
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
   }
 
   // ---- Render: Para ti ----
@@ -428,7 +435,7 @@
         <div class="tl">Tu talla ${p.talla} ✓</div>
         <div class="why">${p.why}</div>
         <div class="acts">
-          <button type="button" class="btn ${ya ? 'done' : 'main'}" data-res-id="${p.id}">${ya ? 'Reservada en tienda ✓' : 'Reservar en tienda'}</button>
+          <button type="button" class="btn ${ya ? 'done' : 'main'}" data-res-id="${p.id}">${ya ? 'Reservada ✓ · Ver código' : 'Reservar en tienda'}</button>
           <button type="button" class="btn out" data-buy-id="${p.id}" data-buy-talla="${p.talla}">Comprar online</button>
         </div>
       </article>`;
@@ -454,7 +461,7 @@
           <div class="p">${clp(p.precio)}</div>
           <div class="ins">Tu talla ${p.talla}: ${ENTIENDA[p.id] === 1 ? 'queda 1' : 'quedan ' + ENTIENDA[p.id]} en ${p.tienda}</div>
           <div class="acts">
-            <button type="button" class="btn ${ya ? 'done' : 'main'} sm" data-res-id="${p.id}">${ya ? 'Reservada en tienda ✓' : 'Reservar en tienda'}</button>
+            <button type="button" class="btn ${ya ? 'done' : 'main'} sm" data-res-id="${p.id}">${ya ? 'Reservada ✓ · Ver código' : 'Reservar en tienda'}</button>
             <button type="button" class="btn out sm" data-buy-id="${p.id}" data-buy-talla="${p.talla}">Comprar online</button>
           </div>
         </article>`;
@@ -517,7 +524,8 @@
   function agregarAlCarro(p, talla, evento) {
     Probador.addCarro({ id: p.id, n: p.n, foto: p.foto, precio: p.precio, talla, origen: 'web' });
     Reg.log(evento, p.n + ' ' + talla);
-    toast(`Agregada al carro en talla ${talla} ✓`);
+    bump(document.getElementById('cartLink'));
+    toast(`Agregada al carro (talla ${talla}) · Toca el carro arriba para pagar`);
   }
 
   document.addEventListener('click', e => {
@@ -528,7 +536,8 @@
       const on = Probador.toggleFavorito({ id: p.id, n: p.n, foto: p.foto, precio: p.precio || 0, talla: p.talla });
       Reg.log(on ? 'web_favorito' : 'web_quita_favorito', p.n);
       syncFavButtons();
-      toast(on ? 'Guardada en tus favoritos ✓' : 'Quitada de favoritos');
+      if (on) bump(document.getElementById('favLink'));
+      toast(on ? 'Guardada en favoritos ✓ · Vela en el corazón arriba' : 'Quitada de favoritos');
       return;
     }
 
@@ -595,7 +604,7 @@
           <div class="p">${p.antes ? `<s>${clp(p.antes)}</s>` : ''}${clp(p.precio)}</div>
           <div class="tl">Tu talla ${p.talla} ✓</div>
           <div class="acts">
-            <button type="button" class="btn ${ya ? 'done' : 'main'} sm" data-res-id="${p.id}">${ya ? 'Reservada en tienda ✓' : 'Reservar en tienda'}</button>
+            <button type="button" class="btn ${ya ? 'done' : 'main'} sm" data-res-id="${p.id}">${ya ? 'Reservada ✓ · Ver código' : 'Reservar en tienda'}</button>
             <button type="button" class="btn out sm" data-buy-id="${p.id}" data-buy-talla="${p.talla}">Comprar online</button>
           </div>
         </article>`;
@@ -658,6 +667,14 @@
   document.getElementById('drawerClose').addEventListener('click', () => toggleMenu(false));
   drawerBg.addEventListener('click', () => toggleMenu(false));
   drawer.querySelectorAll('[data-close-drawer]').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+  // Si #try está oculto (ya escaneó las 5 prendas), los links a #try llevan al catálogo para reservar
+  document.querySelectorAll('[data-try-link]').forEach(a => a.addEventListener('click', e => {
+    if (document.getElementById('try').hidden) {
+      e.preventDefault();
+      mostrarCatalogo('Reserva en Mall Plaza Egaña', 'reservar');
+    }
+  }));
 
   // ---- Registro en header links ----
   document.getElementById('favLink').addEventListener('click', () => Reg.log('web_abre_favoritos', String(Probador.favoritos().length)));

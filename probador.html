@@ -74,6 +74,12 @@
       <span class="arrow" aria-hidden="true">→</span>
     </a>
 
+    <a class="drop-strip" href="drop.html">
+      <span class="badge">48 h</span>
+      <span><b>Drop anticipado</b> en tu talla</span>
+      <span class="go">Ver →</span>
+    </a>
+
     <div class="tabs tabs-4" role="tablist">
       <button role="tab" aria-selected="true" aria-controls="probaste" id="t1"><span>Probaste</span><span class="cnt" id="c1">(0)</span></button>
       <button role="tab" aria-selected="false" aria-controls="separaste" id="t3"><span>Reservas</span><span class="cnt" id="c3">(0)</span></button>
@@ -257,7 +263,7 @@
       if (!f) return;
       Probador.addCarro({ id: f.id, n: f.n, foto: f.foto, precio: f.precio, talla: f.talla || '38', origen: 'favoritos' });
       Reg.log('fav_al_carro', f.n + ' ' + (f.talla || ''));
-      toast('Agregada a tu carro ✓');
+      toast('Agregada al carro ✓ · Toca el carro arriba para pagar');
       return;
     }
     const del = e.target.closest('[data-fav-del]');
@@ -270,7 +276,18 @@
     }
   });
 
-  document.getElementById('borrar').addEventListener('click', () => {
+  const borrarBtn = document.getElementById('borrar');
+  let borrarT;
+  borrarBtn.addEventListener('click', () => {
+    if (!borrarBtn.dataset.sure) {
+      borrarBtn.dataset.sure = '1';
+      borrarBtn.textContent = '¿Seguro? Toca otra vez para borrar';
+      clearTimeout(borrarT);
+      borrarT = setTimeout(() => { delete borrarBtn.dataset.sure; borrarBtn.textContent = 'Borrar mi probador'; }, 4000);
+      return;
+    }
+    delete borrarBtn.dataset.sure;
+    borrarBtn.textContent = 'Borrar mi probador';
     Probador.reset();
     Reg.log('borra_probador', '');
     toast('Listo, tu probador quedó vacío');

@@ -318,10 +318,11 @@
     orderBtn.addEventListener('click', () => {
       if (!accion || !talla) return;
       if (accion === 'tienda') {
+        const ya = Probador.solicitud(pid, talla);
         Probador.pedirAlProbador({ id: pid, n: P.n, foto: P.foto, talla, tienda: 'Mall Plaza Egaña' });
         Reg.log('pide_al_probador', pid + ' ' + talla);
         pintarEstadoTalla();
-        toast(`Pedido enviado: la vendedora va en camino con la ${talla}`);
+        toast(ya ? `Ya le avisamos a la vendedora: va en camino con la ${talla}` : `Pedido enviado: la vendedora va en camino con la ${talla}`);
       } else if (accion === 'online') {
         Probador.addCarro({ id: pid, n: P.n, foto: P.foto, precio: P.precio, talla, origen: 'probador' });
         Reg.log('pide_online', pid + ' ' + talla);
