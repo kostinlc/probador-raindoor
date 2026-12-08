@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probador · Prototipo A vs. iterado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Outfit",Helvetica,sans-serif;background:#15120E;color:#F7F4EF;min-height:100vh;padding:20px}
+  h1{font-size:22px;font-weight:600;text-align:center}
+  .sub{text-align:center;font-size:14px;opacity:.7;margin-top:4px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0}
+  .tabs button{font:inherit;font-size:13px;font-weight:600;padding:8px 12px;background:none;border:1px solid rgba(247,244,239,.35);color:inherit;cursor:pointer}
+  .tabs button[aria-pressed=true]{background:#F7F4EF;color:#15120E}
+  .duo{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+  .ph{text-align:center}
+  .ph b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+  .ph b span{opacity:.6;font-weight:400;letter-spacing:0;text-transform:none}
+  .frame{width:390px;height:780px;border:10px solid #2a2520;border-radius:38px;overflow:hidden;background:#F2EFEA}
+  iframe{width:100%;height:100%;border:0}
+  .chg{max-width:860px;margin:18px auto 0;font-size:14px;line-height:1.5;background:#221d18;padding:14px 18px}
+  .chg b{color:#ED86B2}
+  @media(max-width:860px){.frame{width:320px;height:640px}}
+</style>
+</head>
+<body>
+<h1>Probador · prototipo A (Hito 2) vs. prototipo iterado</h1>
+<p class="sub">Mismas pantallas, lado a lado.</p>
+<div class="tabs" id="tabs"></div>
+<div class="duo">
+  <div class="ph"><b>A · Hito 2 <span>(27 nov)</span></b><div class="frame"><iframe id="a" title="Prototipo A"></iframe></div></div>
+  <div class="ph"><b>Iterado · Examen <span>(10 dic)</span></b><div class="frame"><iframe id="b" title="Prototipo iterado"></iframe></div></div>
+</div>
+<p class="chg" id="chg"></p>
+<script>
+  const V = [
+    ['Activar cuenta', 'index.html', 'index.html', '<b>Cambio:</b> sale el 10% (la profesora preguntó por qué existía) y entra un registro real con correo y RUT opcional, con consentimiento, como propone el brief de Raindoor: es lo que une tienda y web.'],
+    ['Prenda escaneada', 'prenda.html?p=jeans&t=38', 'prenda.html?p=jeans&t=38', '<b>Cambio:</b> plazo de despacho real (6 a 8 días hábiles, no 3 a 5) y se explica de dónde salen las reseñas y los looks.'],
+    ['Web Raindoor', 'tienda/', 'tienda/', '<b>Cambio:</b> el camino ahora va en los dos sentidos. Desde la web se separa una prenda para probársela en tienda (48 h). «Lo que viste en tienda» muestra solo lo que de verdad escaneó.'],
+    ['Mi probador', 'probador.html', 'probador.html', '<b>Cambio:</b> nueva pestaña «Separaste» con el código para el probador, y se ve con qué cuenta está unida.'],
+    ['Drop', 'drop.html', 'drop.html', '<b>Cambio:</b> precios sin el 10%.']
+  ];
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = V.map((v, i) => `<button data-i="${i}" aria-pressed="${i === 0}">${v[0]}</button>`).join('');
+  function ver(i){
+    document.getElementById('a').src = 'v1/' + V[i][1];
+    document.getElementById('b').src = V[i][2];
+    document.getElementById('chg').innerHTML = V[i][3];
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
+  }
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ver(+b.dataset.i); });
+  ver(0);
+</script>
+</body>
+</html>

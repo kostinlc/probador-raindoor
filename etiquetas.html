@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Probador · Etiquetas para imprimir (5 x 9 cm)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="qrcode.js"></script>
+<style>
+  @page{size:A4;margin:10mm}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Outfit",Helvetica,sans-serif;background:#E4DED5;color:#15120E;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar{max-width:190mm;margin:14px auto;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px}
+  .bar button{font:inherit;font-weight:600;padding:10px 16px;background:#4D3311;color:#F7F4EF;border:0;cursor:pointer}
+  .bar code{background:#F7F4EF;padding:2px 6px}
+  .sheet{width:190mm;margin:0 auto;display:grid;grid-template-columns:repeat(3,50mm);gap:8mm 10mm;justify-content:center;background:#fff;padding:10mm 0}
+  .tag{width:50mm;height:90mm;position:relative;background:#F2EFEA;border:0.3mm dashed #8A7F72;display:flex;flex-direction:column;padding:5mm 4.5mm 4mm}
+  .hole{position:absolute;top:3.2mm;left:50%;width:3.6mm;height:3.6mm;margin-left:-1.8mm;border-radius:50%;background:#fff;border:0.3mm solid #8A7F72}
+  .brand{margin-top:3.5mm;display:flex;justify-content:center}.brand img{height:4.2mm;width:auto}
+  .name{margin-top:2.5mm;text-align:center;font-size:8pt;line-height:1.2;min-height:7mm}
+  .meta{display:flex;justify-content:space-between;margin-top:1.5mm;font-size:8pt;border-top:0.2mm solid rgba(21,18,14,.25);border-bottom:0.2mm solid rgba(21,18,14,.25);padding:1mm 0}
+  .meta b{font-weight:700}
+  .qrbox{margin:3mm auto 0;width:30mm;height:30mm;background:#fff;padding:1.5mm;display:flex;align-items:center;justify-content:center}
+  .qrbox svg{width:27mm;height:27mm;display:block}
+  .cta{margin-top:2.5mm;text-align:center;font-weight:700;font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase}
+  .list{margin-top:1.5mm;font-size:7pt;line-height:1.45;list-style:none}
+  .list li{display:flex;gap:1.5mm;align-items:baseline}
+  .list i{font-style:normal;flex:none;width:3.4mm;height:3.4mm;border:0.25mm solid #15120E;border-radius:50%;font-size:5.5pt;display:inline-flex;align-items:center;justify-content:center}
+  .foot{margin-top:auto;text-align:center;font-size:5.5pt;color:#8A7F72;letter-spacing:.06em;text-transform:uppercase}
+  @media print{body{background:#fff}.bar{display:none}.sheet{padding:0}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span>Imprime en A4 al <b>100%</b> (sin «ajustar a página»): cada etiqueta mide 5 x 9 cm. Los QR apuntan a <code id="base"></code></span>
+  <button onclick="print()">Imprimir</button>
+</div>
+<div class="sheet" id="sheet"></div>
+<script>
+  const PRENDAS = [
+    ['jeans','38','Jeans Mom Tiro Alto · Celeste',34990],
+    ['chaqueta','S','Chaqueta Denim Oversize',39990],
+    ['falda','38','Falda Midi Denim Blanca',27990],
+    ['bomber','S','Bomber Terracota',44990],
+    ['cargo','38','Cargo Jogger Rosado',32990]
+  ];
+  const base = location.href.replace(/etiquetas\.html.*$/, '');
+  document.getElementById('base').textContent = base;
+  const sheet = document.getElementById('sheet');
+  PRENDAS.forEach(([id, t, n, pr]) => {
+    const el = document.createElement('div'); el.className = 'tag';
+    el.innerHTML = `<span class="hole"></span>
+      <div class="brand"><img src="https://www.raindoor.cl/cdn/shop/files/logo_cafe.png?width=300" alt="Raindoor"></div>
+      <div class="name">${n}</div>
+      <div class="meta"><span>Talla <b>${t}</b></span><span><b>$${pr.toLocaleString('es-CL')}</b></span></div>
+      <div class="qrbox" id="q-${id}"></div>
+      <div class="cta">Escanéame en el probador</div>
+      <ul class="list"><li><i>1</i>Qué dicen las que la compraron</li><li><i>2</i>Con qué combinarla</li><li><i>3</i>¿Hay mi talla? Tienda u online</li></ul>
+      <div class="foot">Prototipo académico · UAI</div>`;
+    sheet.appendChild(el);
+    const qr = qrcode(0, 'H'); qr.addData(`${base}prenda.html?p=${id}&t=${t}&src=qr`); qr.make();
+    document.getElementById('q-' + id).innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  });
+</script>
+</body>
+</html>

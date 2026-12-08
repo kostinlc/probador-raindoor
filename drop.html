@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15120E">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Probador">
+<title>Probador · Drop nuevo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=9">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="left">
+      <a class="back" href="probador.html" data-keep-v aria-label="Volver a mi probador">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <span class="brand"><img src="https://www.raindoor.cl/cdn/shop/files/logo_cafe.png?width=300" alt="Raindoor" width="90" height="18"><em>Probador</em></span>
+    </div>
+    <span class="tag-proto">Simulado</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="drophead">
+    <span class="early"><i></i>Acceso anticipado · quedan 47 h</span>
+    <div class="big">Drop<br>nuevo</div>
+    <p>Lo nuevo de la temporada, antes que todas y ya filtrado en tu talla.</p>
+  </div>
+
+  <div class="filter">
+    <button class="chip" aria-pressed="true" id="mine">En tu talla · 38 / S</button>
+    <button class="chip" aria-pressed="false" id="all">Ver todas las tallas</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="count"></p>
+
+  <footer>Prototipo académico · UAI
+    <nav class="screens" aria-label="Pantallas del prototipo">
+      <a href="index.html" data-keep-v>1</a><a href="prenda.html" data-keep-v>2</a><a href="guardado.html" data-keep-v>3</a><a href="probador.html" data-keep-v>4</a><a href="tienda/">Web</a><a href="drop.html" data-keep-v aria-current="page">5</a>
+    </nav>
+  </footer>
+</main>
+
+<div class="cta cart" id="cart">
+  <div class="wrap">
+    <button class="btn btn-main" id="cartBtn">Ir al carro online (0)</button>
+  </div>
+</div>
+
+<script src="app.js?v=9"></script>
+<script src="store.js?v=9"></script>
+<script src="registro.js?v=9"></script>
+<script>
+  // talla: la de Cami en ese tipo de prenda; hay: si queda en su talla
+  const drop = [
+    { n:'Cargo Jogger Rosado',   foto:'img/drop-cargo-rosado.jpg',   precio:32990, talla:'38', hay:true },
+    { n:'Falda Midi Denim Blanca', foto:'img/drop-falda-midi.jpg',   precio:27990, talla:'38', hay:true },
+    { n:'Bomber Terracota',      foto:'img/drop-bomber.jpg',         precio:44990, talla:'S',  hay:true },
+    { n:'Cargo Jogger Lila',     foto:'img/drop-cargo-lila.jpg',     precio:32990, talla:'38', hay:false },
+    { n:'Polera Básica Celeste', foto:'img/drop-polera-celeste.jpg', precio:12990, talla:'S',  hay:true },
+    { n:'Falda Floral Midi',     foto:'img/drop-falda-floral.jpg',   precio:29990, talla:'38', hay:false }
+  ];
+  const clp = n => '$' + n.toLocaleString('es-CL');
+  const grid = document.getElementById('grid');
+  grid.innerHTML = drop.map((p, i) => `
+    <article class="card" data-hay="${p.hay}">
+      <div class="thumb">
+        ${p.hay ? `<span class="yours">Tu talla ${p.talla} ✓</span>` : ''}
+        <img src="${p.foto}" alt="${p.n}" loading="lazy">
+      </div>
+      <div class="n">${p.n}</div>
+      <div class="pr"><b>${clp(p.precio)}</b></div>
+      ${p.hay
+        ? `<button class="add" aria-pressed="false" data-i="${i}">Lo quiero en ${p.talla}</button>`
+        : `<button class="add" data-aviso="${i}">Avísame en mi talla</button>`}
+    </article>`).join('');
+
+  // filtro "en tu talla" (por defecto) vs todas
+  const mine = document.getElementById('mine'), all = document.getElementById('all');
+  function filtrar(soloMia){
+    mine.setAttribute('aria-pressed', soloMia); all.setAttribute('aria-pressed', !soloMia);
+    let n = 0;
+    grid.querySelectorAll('.card').forEach(c => { const ok = !soloMia || c.dataset.hay === 'true'; c.hidden = !ok; if (ok) n++; });
+    document.getElementById('count').textContent = soloMia
+      ? `${n} prendas del drop vienen en tu talla.`
+      : `${n} prendas en el drop. Las que no tienen tu talla te avisamos cuando lleguen.`;
+  }
+  mine.addEventListener('click', () => filtrar(true));
+  all.addEventListener('click', () => filtrar(false));
+  filtrar(true);
+
+  // carro simulado
+  const cart = document.getElementById('cart'), cartBtn = document.getElementById('cartBtn');
+  const enCarro = new Set();
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.add'); if (!b) return;
+    if (b.dataset.aviso) { Reg.log('drop_aviso', drop[b.dataset.aviso].n); toast('Te avisamos cuando llegue en tu talla (simulado)'); return; }
+    const i = b.dataset.i, p = drop[i];
+    if (enCarro.has(i)) { enCarro.delete(i); b.setAttribute('aria-pressed','false'); b.textContent = `Lo quiero en ${p.talla}`; }
+    else { enCarro.add(i); Reg.log('drop_al_carro', p.n); b.setAttribute('aria-pressed','true'); b.textContent = 'En tu carro ✓'; }
+    cartBtn.textContent = `Ir al carro online (${enCarro.size})`;
+    cart.classList.toggle('show', enCarro.size > 0);
+  });
+  cartBtn.addEventListener('click', () => toast('Te llevaríamos al carro de la tienda online (simulado)'));
+</script>
+</body>
+</html>

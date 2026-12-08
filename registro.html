@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Probador · Registro del testeo (equipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=9">
+<style>
+  body{padding-bottom:40px}
+  .wrap{max-width:720px}
+  h1{font-size:24px;font-weight:600;color:var(--ink);margin:22px 16px 4px}
+  .lead{margin:0 16px;font-size:14px}
+  .panel{margin:16px 16px 0;background:var(--cream);border:1px solid var(--line);padding:16px}
+  .panel h2{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+  .row2{display:flex;gap:8px}
+  .row2 input{flex:1;height:46px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font:inherit;font-size:16px;color:var(--ink);border-radius:0}
+  .row2 .btn{width:auto;padding:0 16px;height:46px}
+  .st{font-size:14px;color:var(--ink)}
+  .st b{font-weight:600}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{border:1px solid var(--line);background:var(--bg);padding:10px 12px}
+  .kpi small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .kpi b{display:block;margin-top:2px;font-size:16px;color:var(--ink);font-weight:600}
+  .kpi span{font-size:11.5px;color:var(--ink-3)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  td.t{white-space:nowrap;color:var(--ink-3)}
+  td.e{color:var(--ink);font-weight:600}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .acts .btn{height:auto;min-height:46px;font-size:13px;text-align:center;padding:8px 10px}
+  .warn{font-size:12.5px;color:var(--ink-3);margin-top:10px}
+  .guion li{margin:0 0 6px 18px;font-size:13.5px;color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="brand"><img src="https://www.raindoor.cl/cdn/shop/files/logo_cafe.png?width=300" alt="Raindoor" width="90" height="18"><em>Probador</em></span>
+    <span class="tag-proto">Equipo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Registro del testeo</h1>
+  <p class="lead">Anota lo que hace cada participante en este celular: qué abre, qué toca, en qué orden y cuánto se demora. Mide lo que hace, no lo que opina. No guarda nombres: usa un código (P1, P2…).</p>
+
+  <div class="panel">
+    <h2>1 · Nueva participante</h2>
+    <div class="row2">
+      <input id="code" placeholder="Código, ej. P1" maxlength="12" autocomplete="off">
+      <button class="btn btn-main" id="start">Empezar</button>
+    </div>
+    <p class="warn">Al empezar se borra todo lo guardado en este celular (cuenta, prendas y separadas), para que parta de cero como una clienta nueva.</p>
+  </div>
+
+  <div class="panel">
+    <h2>2 · Sesión</h2>
+    <p class="st" id="status">Sin sesión.</p>
+    <div class="acts" style="margin-top:12px">
+      <a class="btn btn-out" style="margin-top:0" href="prenda.html?p=jeans&t=38&src=qr" id="go">Abrir como si escaneara (jeans)</a>
+      <a class="btn btn-out" style="margin-top:0" href="tienda/" id="goWeb">Abrir la web</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>3 · Lo que pasó (por hipótesis)</h2>
+    <div class="kpis" id="kpis"></div>
+  </div>
+
+  <div class="panel">
+    <h2>4 · Paso a paso</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Min</th><th>Pantalla</th><th>Qué pasó</th><th>Detalle</th></tr></thead><tbody id="log"></tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <h2>5 · Exportar y cerrar</h2>
+    <div class="acts">
+      <button class="btn btn-main" id="csv">Descargar CSV</button>
+      <button class="btn btn-out" style="margin-top:0" id="copy">Copiar texto</button>
+      <button class="btn btn-out" style="margin-top:0" id="end">Terminar sesión</button>
+      <button class="btn btn-out" style="margin-top:0" id="wipe">Borrar todo</button>
+    </div>
+    <p class="warn">Exporta al final de cada participante, antes de empezar la siguiente. El CSV se abre en Excel o Google Sheets.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Guion corto (no ayudar)</h2>
+    <ol class="guion">
+      <li>Pásale el celular con la cámara abierta y la prenda con etiqueta. No menciones el QR (H1).</li>
+      <li>«Te gustó este jean, pero no sabes si te va a quedar. Averígualo.» (reseñas, talla)</li>
+      <li>«Tu talla no está en esta tienda. Consíguela.» (H3)</li>
+      <li>«Ya en tu casa, entra a la web de Raindoor.» ¿Encuentra lo que se probó? (H5)</li>
+      <li>«Viste otra prenda en la web y te la quieres probar antes de comprar.» (web → tienda, H7)</li>
+    </ol>
+  </div>
+</main>
+
+<div class="toast" id="tst" role="status"></div>
+<script src="store.js?v=9"></script>
+<script src="registro.js?v=9"></script>
+<script>
+  const tst = document.getElementById('tst'); let tt;
+  const toast = m => { tst.textContent = m; tst.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => tst.classList.remove('show'), 2400); };
+  const NOMBRE = {
+    abre_pantalla:'Abre pantalla', escaneo_qr:'Escanea QR', toca:'Toca', sale_de_pantalla:'Sale (tiempo en pantalla)',
+    activar:'Activa la cuenta', ahora_no:'«Ahora no»', activar_incompleto:'Intenta activar (incompleto)',
+    elige_talla:'Elige talla', pide_al_probador:'Pide al probador', pide_online:'Pide online', pide_aviso:'Pide aviso',
+    como_le_quedo:'Cuenta cómo le quedó', caja_simulada:'Caja (simulada)', borra_probador:'Borra su probador',
+    web_separa:'Separa desde la web', web_compra_online:'Compra online (web)', web_compra_lo_visto:'Compra lo que vio en tienda',
+    escanea_lo_separado:'Escanea lo que separó', suelta_separada:'Suelta una separada', drop_al_carro:'Drop al carro', drop_aviso:'Drop: avísame'
+  };
+  const PANT = { index:'1 Activar', prenda:'2 Prenda', guardado:'3 Guardado', probador:'4 Mi probador', web:'Web', drop:'5 Drop' };
+
+  function pintar() {
+    const s = Reg.sesion(), ev = Reg.eventos();
+    const t0 = s ? new Date(s.inicio).getTime() : 0;
+    const mm = iso => { const d = (new Date(iso).getTime() - t0) / 1000; return Math.floor(d / 60) + ':' + String(Math.floor(d % 60)).padStart(2, '0'); };
+    document.getElementById('status').innerHTML = !s ? 'Sin sesión.' :
+      `Participante <b>${s.codigo}</b> · desde las ${Probador.hora(s.inicio)} · ${ev.length} registros · ${s.fin ? 'terminada' : '<b>grabando</b>'}`;
+    document.getElementById('log').innerHTML = ev.filter(e => e.ev !== 'toca' || true).map(e =>
+      `<tr><td class="t">${mm(e.ts)}</td><td>${PANT[e.pag] || e.pag}</td><td class="e">${NOMBRE[e.ev] || e.ev}</td><td>${e.det || ''}</td></tr>`).join('')
+      || '<tr><td colspan="4">Todavía no hay nada.</td></tr>';
+
+    const has = n => ev.some(e => e.ev === n), first = n => ev.find(e => e.ev === n);
+    const seg = n => { const f = first(n); return f ? mm(f.ts) : '—'; };
+    const k = [
+      ['H0 · Cuenta', has('activar') ? 'Activó' : has('ahora_no') ? 'Dijo «Ahora no»' : '—', has('activar') ? 'a los ' + seg('activar') : ''],
+      ['H1 · Escaneo', ev.filter(e => e.ev === 'escaneo_qr').length + ' escaneos', has('escaneo_qr') ? 'primero a los ' + seg('escaneo_qr') : ''],
+      ['H3 · Talla que no hay', has('pide_online') ? 'La pidió online' : has('pide_al_probador') ? 'La pidió al probador' : '—', has('pide_online') ? 'a los ' + seg('pide_online') : ''],
+      ['H4 · Lo guardado', has('borra_probador') ? 'Borró su probador' : 'No borró', ''],
+      ['H5 · Web', has('abre_pantalla') && ev.some(e => e.pag === 'web') ? 'Entró a la web' : '—', has('web_compra_lo_visto') ? 'compró lo que vio en tienda' : ''],
+      ['H7 · Web → tienda', has('web_separa') ? 'Separó desde la web' : '—', has('escanea_lo_separado') ? 'y la escaneó en tienda' : (has('web_separa') ? 'a los ' + seg('web_separa') : '')],
+      ['Toques totales', ev.filter(e => e.ev === 'toca').length, ''],
+      ['Duración', ev.length ? mm(ev[ev.length - 1].ts) + ' min' : '—', '']
+    ];
+    document.getElementById('kpis').innerHTML = k.map(([a, b, c]) => `<div class="kpi"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
+  }
+
+  document.getElementById('start').addEventListener('click', () => {
+    const c = document.getElementById('code').value.trim().toUpperCase();
+    if (!c) { toast('Pon un código, ej. P1'); return; }
+    if (/\s/.test(c) || c.length > 12) { toast('Solo un código corto, sin nombres'); return; }
+    Probador.resetTodo(); Reg.iniciar(c); pintar(); toast('Sesión ' + c + ' grabando. Pásale el celular.');
+  });
+  document.getElementById('end').addEventListener('click', () => { Reg.terminar(); pintar(); toast('Sesión terminada'); });
+  document.getElementById('wipe').addEventListener('click', () => {
+    if (!document.getElementById('wipe').dataset.sure) { document.getElementById('wipe').dataset.sure = 1; document.getElementById('wipe').textContent = '¿Seguro? Toca otra vez'; return; }
+    Reg.borrar(); Probador.resetTodo(); pintar(); document.getElementById('wipe').textContent = 'Borrar todo'; delete document.getElementById('wipe').dataset.sure; toast('Celular como nuevo');
+  });
+  function filas() {
+    const s = Reg.sesion() || { codigo: '', inicio: new Date().toISOString() }, t0 = new Date(s.inicio).getTime();
+    return [['participante', 'segundos_desde_inicio', 'hora', 'pantalla', 'evento', 'detalle']].concat(
+      Reg.eventos().map(e => [s.codigo, Math.round((new Date(e.ts).getTime() - t0) / 1000), Probador.hora(e.ts), PANT[e.pag] || e.pag, NOMBRE[e.ev] || e.ev, e.det]));
+  }
+  document.getElementById('csv').addEventListener('click', () => {
+    const s = Reg.sesion(); if (!s) { toast('No hay sesión'); return; }
+    const csv = '﻿' + filas().map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(';')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'testeo-' + s.codigo + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  document.getElementById('copy').addEventListener('click', async () => {
+    const txt = filas().map(r => r.join('\t')).join('\n');
+    try { await navigator.clipboard.writeText(txt); toast('Copiado: pégalo en una planilla'); } catch (e) { toast('No se pudo copiar; usa Descargar CSV'); }
+  });
+  addEventListener('pageshow', pintar); pintar();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2EFEA">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Probador">
+<title>Probador · Guardado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=9">
+<style>
+  body{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+  .cta .btn-ghost{margin-top:2px}
+  #ask[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="left">
+      <a class="back" href="prenda.html" data-keep-v aria-label="Volver a la prenda">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <span class="brand"><img src="https://www.raindoor.cl/cdn/shop/files/logo_cafe.png?width=300" alt="Raindoor" width="90" height="18"><em>Probador</em></span>
+    </div>
+    <span class="tag-proto">Simulado</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="done">
+    <div class="check" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F7F4EF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h1 id="title">Listo, ya sabemos tu talla en este modelo</h1>
+    <p id="sub">Cuando la quieras online, ya sabes cuál pedir.</p>
+  </div>
+
+  <div class="saved">
+    <img src="img/prenda.jpg" alt="Jeans mom tiro alto celeste">
+    <div>
+      <div class="t">Jeans Mom Tiro Alto · Celeste</div>
+      <div class="d">Te probaste la <b>talla 38</b><br><span id="fitLine">Te quedó <b>justa</b></span></div>
+      <div class="d" style="color:var(--ink-3)">Hoy · Mall Plaza Egaña</div>
+    </div>
+  </div>
+
+  <!-- si no marcó cómo le quedó, puede hacerlo aquí sin volver atrás -->
+  <section id="ask" hidden>
+    <div class="sec-h"><h3>¿Cómo te quedó?</h3><span>Opcional</span></div>
+    <div class="seg" role="group" aria-label="Cómo te quedó">
+      <button aria-pressed="false" data-f="chica">Chica</button>
+      <button aria-pressed="false" data-f="justa">Justa</button>
+      <button aria-pressed="false" data-f="grande">Grande</button>
+    </div>
+  </section>
+
+  <div class="note"><span class="badge">Web</span> Ya está en raindoor.cl, en «Lo que viste en tienda», en tu talla.</div>
+
+  <footer>Prototipo académico · UAI
+    <nav class="screens" aria-label="Pantallas del prototipo">
+      <a href="index.html" data-keep-v>1</a><a href="prenda.html" data-keep-v>2</a><a href="guardado.html" data-keep-v aria-current="page">3</a><a href="probador.html" data-keep-v>4</a><a href="tienda/">Web</a><a href="drop.html" data-keep-v>5</a>
+    </nav>
+  </footer>
+</main>
+
+<div class="cta">
+  <div class="wrap">
+    <a class="btn btn-main" href="probador.html" data-keep-v id="goProbador">Ver mi probador</a>
+    <a class="btn btn-ghost" href="prenda.html" data-keep-v>Seguir mirando</a>
+  </div>
+</div>
+
+<script src="app.js?v=9"></script>
+<script src="store.js?v=9"></script>
+<script src="registro.js?v=9"></script>
+<script>
+  const palabra = { chica:'chica', justa:'justa', grande:'grande' };
+  const extra = {
+    chica:'La próxima vez te sugerimos una talla más.',
+    justa:'Cuando la quieras online, ya sabes cuál pedir.',
+    grande:'La próxima vez te sugerimos una talla menos.'
+  };
+  const go = document.getElementById('goProbador');
+  function pintar(fit){
+    document.getElementById('title').textContent = 'Listo, ya sabemos tu talla en este modelo';
+    document.getElementById('sub').textContent = extra[fit];
+    document.getElementById('fitLine').innerHTML = `Te quedó <b>${palabra[fit]}</b>`;
+    const u = new URL(go.href); u.searchParams.set('fit', fit); go.href = u.href;
+  }
+  const fit = new URLSearchParams(location.search).get('fit');
+  if (palabra[fit]) {
+    pintar(fit);
+  } else {
+    // guardó sin decir cómo le quedó: igual queda guardado, sin error
+    document.getElementById('title').textContent = 'Listo, quedó en tu probador';
+    document.getElementById('sub').textContent = 'Si nos cuentas cómo te quedó, te guardamos la talla.';
+    document.getElementById('fitLine').textContent = '¿Cómo te quedó? Cuéntanos abajo';
+    document.getElementById('ask').hidden = false;
+    document.querySelectorAll('#ask .seg button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#ask .seg button').forEach(x => x.setAttribute('aria-pressed','false'));
+      b.setAttribute('aria-pressed','true'); pintar(b.dataset.f);
+    }));
+  }
+</script>
+</body>
+</html>

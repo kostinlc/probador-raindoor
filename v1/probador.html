@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2EFEA">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Probador">
+<title>Probador · Mi probador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=8">
+</head>
+<body class="no-cta">
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand">Probador</span>
+    <span class="tag-proto">Prototipo · datos simulados</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hello">
+    <small>Hola, Cami</small>
+    <h1>Mi probador</h1>
+  </div>
+
+  <!-- VACÍO: todavía no escanea nada -->
+  <section class="empty-state" id="vacio" hidden>
+    <div class="es-icon" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM14 14h2v2h-2z"/></svg>
+    </div>
+    <h2>Todavía no tienes nada guardado</h2>
+    <p>En la tienda, escanea el QR de la etiqueta de una prenda. Aparece aquí al tiro, con tu talla.</p>
+    <ol class="es-steps">
+      <li><i>1</i>Ves qué dicen las que ya la compraron</li>
+      <li><i>2</i>Ves con qué combinarla</li>
+      <li><i>3</i>Ves si hay tu talla en tienda u online</li>
+    </ol>
+  </section>
+
+  <!-- CON PRENDAS -->
+  <div id="lleno" hidden>
+    <div class="mysize">
+      <div class="lbl">Tu talla</div>
+      <div class="vals" id="tallas"></div>
+      <div class="from">Según las etiquetas que escaneaste en tienda.</div>
+    </div>
+
+    <a class="webcard" href="tienda/">
+      <div>
+        <span class="lbl">En raindoor.cl</span>
+        <b id="webTxt">Tus prendas te esperan en la web</b>
+        <span class="sub">En tu talla y con stock en tu tienda</span>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="probaste" id="t1">Te probaste</button>
+      <button role="tab" aria-selected="false" aria-controls="compraste" id="t2">Compraste</button>
+    </div>
+    <ul class="list" id="probaste" role="tabpanel" aria-labelledby="t1"></ul>
+    <ul class="list" id="compraste" role="tabpanel" aria-labelledby="t2" hidden></ul>
+
+    <button class="link-quiet" id="borrar">Borrar mi probador</button>
+  </div>
+
+  <footer>Prototipo académico · UAI
+    <nav class="screens" aria-label="Pantallas del prototipo">
+      <a href="index.html" data-keep-v>1</a><a href="prenda.html" data-keep-v>2</a><a href="guardado.html" data-keep-v>3</a><a href="probador.html" data-keep-v aria-current="page">4</a><a href="tienda/">Web</a><a href="drop.html" data-keep-v>5</a>
+    </nav>
+  </footer>
+</main>
+
+<script src="app.js?v=5"></script>
+<script src="store.js?v=5"></script>
+<script>
+  const items = Probador.items();
+  const esLetra = t => /^[A-Z]+$/.test(t);
+
+  if (!items.length) {
+    document.getElementById('vacio').hidden = false;
+  } else {
+    document.getElementById('lleno').hidden = false;
+
+    // tu talla: la última escaneada de cada tipo
+    const pant = items.find(i => !esLetra(i.talla)), top = items.find(i => esLetra(i.talla));
+    document.getElementById('tallas').innerHTML =
+      (pant ? `<div class="v"><b>${pant.talla}</b><span>Pantalones y faldas</span></div>` : '') +
+      (top  ? `<div class="v"><b>${top.talla}</b><span>Tops y chaquetas</span></div>` : '');
+
+    const noCompradas = items.filter(i => !i.comprado), compradas = items.filter(i => i.comprado);
+    if (noCompradas.length) document.getElementById('webTxt').textContent =
+      noCompradas.length === 1 ? 'Te espera 1 prenda en la web' : `Te esperan ${noCompradas.length} prendas en la web`;
+
+    const fitTxt = f => f ? ` · Te quedó ${f}` : '';
+    const fila = (p, conBoton) => `
+      <li class="row">
+        <img src="${p.foto}" alt="">
+        <div class="c">
+          <div class="t">${p.n}</div>
+          <div class="d">Talla ${p.talla}${fitTxt(p.fit)}</div>
+          <div class="when">${Probador.cuando(p.fecha)} · ${p.tienda}</div>
+        </div>
+        ${conBoton ? `<a class="act" href="prenda.html?p=${p.id}&t=${p.talla}">Ver</a>` : '<span class="ok-tag">✓</span>'}
+      </li>`;
+    const vacioTab = txt => `<li class="tab-empty">${txt}</li>`;
+
+    document.getElementById('probaste').innerHTML = items.map(p => fila(p, true)).join('');
+    document.getElementById('compraste').innerHTML = compradas.length
+      ? compradas.map(p => fila(p, false)).join('')
+      : vacioTab('Cuando compres algo en caja, aparece aquí.');
+    document.getElementById('t1').textContent = `Te probaste (${items.length})`;
+    document.getElementById('t2').textContent = `Compraste (${compradas.length})`;
+
+    const tabs = [...document.querySelectorAll('[role=tab]')];
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => { x.setAttribute('aria-selected', x === t); document.getElementById(x.getAttribute('aria-controls')).hidden = x !== t; });
+    }));
+
+    document.getElementById('borrar').addEventListener('click', () => {
+      Probador.reset(); toast('Listo, tu probador quedó vacío');
+      setTimeout(() => location.reload(), 1000);
+    });
+  }
+</script>
+</body>
+</html>

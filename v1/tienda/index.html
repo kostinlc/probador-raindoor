@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2EFEA">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Probador">
+<title>Raindoor · Inicio (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2EFEA; --cream:#F7F4EF; --sand:#E4DED5;
+    --ink:#15120E; --ink-2:rgba(21,18,14,.75); --ink-3:rgba(21,18,14,.5);
+    --pink:#ED86B2; --rose:#D48FA2; --wine:#6B0029; --brown:#7A3A20; --line:rgba(21,18,14,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Outfit",Helvetica,sans-serif;background:var(--bg);color:var(--ink-2);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  /* franja de prototipo */
+  .proto{background:var(--ink);color:var(--cream);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:7px 12px}
+
+  /* barra de anuncios */
+  .ann{background:var(--pink);overflow:hidden;white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--ink)}
+  .ann .track{display:inline-flex;gap:36px;padding:8px 0;animation:marquee 28s linear infinite}
+  .ann span{display:inline-flex;gap:36px}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ann .track{animation:none}}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(242,239,234,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hd{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 16px;max-width:1440px;margin:0 auto;gap:12px}
+  .hd .l,.hd .r{display:flex;align-items:center;gap:14px;flex:1}
+  .hd .r{justify-content:flex-end}
+  .logo img{height:22px;width:auto}
+  .nav{display:none;gap:22px;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--ink)}
+  .nav .hot{color:#E0589A}
+  .nav .wine{color:var(--wine)}
+  .ico{width:22px;height:22px;color:var(--ink)}
+  .cart{position:relative}
+  .cart b{position:absolute;top:-6px;right:-7px;background:var(--ink);color:#fff;font-size:10px;border-radius:50%;width:16px;height:16px;display:grid;place-items:center}
+  @media (min-width:1000px){
+    .hd{height:64px;padding:0 24px}
+    .hd .l{flex:0 0 auto}
+    .menu-btn{display:none}
+    .nav{display:flex}
+    .logo img{height:26px}
+  }
+
+  /* PARA TI */
+  .parati{max-width:1440px;margin:0 auto;padding:24px 16px 8px}
+  .pt-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+  .pt-title{margin-top:6px;font-size:28px;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+  .pt-sub{margin-top:4px;font-size:15px}
+  .pt-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:7px 10px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:#2E8B57}
+  .pt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+  @media (min-width:800px){.pt-grid{grid-template-columns:repeat(4,1fr);gap:16px}.pt-title{font-size:34px}}
+  .card .pic{position:relative;aspect-ratio:3/4;background:var(--sand);overflow:hidden}
+  .card .pic img{width:100%;height:100%;object-fit:cover}
+  .stock{position:absolute;top:8px;left:8px;background:var(--cream);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 7px}
+  .stock.low{background:var(--pink)}
+  .off{position:absolute;bottom:8px;left:8px;background:var(--brown);color:#fff;font-size:11px;font-weight:700;padding:3px 6px;border-radius:3px}
+  .card .n{margin-top:8px;font-size:14px;color:var(--ink);line-height:1.25}
+  .card .p{margin-top:2px;font-size:14px;color:var(--ink)}
+  .card .p s{color:var(--ink-3);margin-right:6px;font-size:13px}
+  .card .tl{margin-top:2px;font-size:12.5px;font-weight:600;color:var(--ink)}
+  .card .why{margin-top:3px;font-size:12.5px;color:var(--wine)}
+  .card .acts{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+  .btn{display:flex;align-items:center;justify-content:center;height:40px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .btn.main{background:var(--ink);color:var(--cream)}
+  .btn.out{border:1px solid var(--ink);color:var(--ink)}
+  .sec-p{margin-top:4px;font-size:14px}
+  .seen-tag{background:var(--ink)!important;color:var(--cream)!important}
+  .btn.sm{height:36px;margin-top:10px;width:100%;font-size:11px}
+  .pt-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;background:var(--cream);border:1px solid var(--line);font-size:13px}
+  .pt-foot a{font-weight:600;color:var(--ink);white-space:nowrap}
+
+  /* hero */
+  .hero{position:relative;margin-top:24px;overflow:hidden;background:#2a1a20}
+  .hero img{width:100%;height:70vh;min-height:420px;max-height:860px;object-fit:cover}
+  .hero .txt{position:absolute;left:0;right:0;bottom:0;padding:24px 20px 28px;color:var(--cream);background:linear-gradient(transparent,rgba(0,0,0,.45))}
+  .hero .k{font-size:13px;font-weight:600;letter-spacing:.24em}
+  .hero h2{font-size:clamp(44px,10vw,150px);font-weight:500;line-height:.95;letter-spacing:-.02em;margin-top:8px}
+  .hero .shop{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;letter-spacing:.16em;border-bottom:1px solid currentColor;padding-bottom:3px}
+
+  /* secciones */
+  .sec{max-width:1440px;margin:0 auto;padding:36px 16px 8px}
+  .sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .sec-h h3{font-size:22px;font-weight:500;color:var(--ink)}
+  .sec-h a{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+  .cats{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;padding-bottom:6px}
+  @media (min-width:800px){.cats{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}}
+  .cat{scroll-snap-align:start;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:var(--rose)}
+  .cat img{width:100%;height:100%;object-fit:cover}
+  .cat span{position:absolute;left:18px;bottom:18px;color:#fff;font-size:20px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+
+  .black{background:var(--rose);margin-top:36px}
+  .black .sec{padding-top:28px;padding-bottom:28px}
+  .black .sec-h h3{font-size:26px;letter-spacing:.02em;text-transform:uppercase;font-weight:600}
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;padding-bottom:6px}
+  @media (min-width:800px){.rail{grid-auto-columns:23%}}
+  .rail .card{scroll-snap-align:start}
+  .sizes{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  .sizes i{font-style:normal;font-size:10px;border:1px solid rgba(21,18,14,.35);padding:2px 4px;color:var(--ink)}
+
+  footer{margin-top:40px;background:var(--ink);color:rgba(247,244,239,.75);padding:28px 16px 40px;font-size:13px}
+  footer .in{max-width:1440px;margin:0 auto;display:grid;gap:18px}
+  footer .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  footer b{display:block;color:var(--cream);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  footer .note{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,244,239,.5)}
+  footer .flow a{color:var(--cream);text-decoration:underline}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--cream);font-size:13px;padding:12px 16px;max-width:calc(100% - 32px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="proto">Prototipo académico · UAI · datos simulados</div>
+
+<div class="ann" aria-hidden="true">
+  <div class="track">
+    <span>ENVÍO GRATIS EN COMPRAS SOBRE $18.990 → <b>★★★★★★</b> TODAS LAS COMPRAS PARTICIPAN POR UNO DE NUESTROS 3 BLACK TICKETS → <b>★★★★★★</b></span>
+    <span>ENVÍO GRATIS EN COMPRAS SOBRE $18.990 → <b>★★★★★★</b> TODAS LAS COMPRAS PARTICIPAN POR UNO DE NUESTROS 3 BLACK TICKETS → <b>★★★★★★</b></span>
+  </div>
+</div>
+
+<header>
+  <div class="hd">
+    <div class="l">
+      <button class="menu-btn noop" aria-label="Menú">
+        <svg class="ico" viewBox="0 0 18 16" fill="currentColor"><path d="M1 .5a.5.5 0 1 0 0 1h15.71a.5.5 0 0 0 0-1zM.5 8a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1A.5.5 0 0 1 .5 8m0 7a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5"/></svg>
+      </button>
+      <a class="logo noop" href="#" aria-label="Raindoor"><img src="https://www.raindoor.cl/cdn/shop/files/logo_cafe.png" alt="Raindoor"></a>
+    </div>
+    <nav class="nav" aria-label="Principal">
+      <a class="noop" href="#">NEW IN</a><a class="noop hot" href="#">BLACK</a><a class="noop" href="#">SHOP</a><a class="noop" href="#">COLLECTIONS</a><a class="noop" href="#">EDITORIALES</a><a class="noop" href="#">TIENDAS</a><a class="noop" href="#">AMBASSADOR</a><a class="noop wine" href="#">NAVIDAD</a><a class="noop" href="#">DROPS</a>
+    </nav>
+    <div class="r">
+      <button class="noop" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+      <a href="../probador.html" aria-label="Mi probador"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4.1-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg></a>
+      <button class="noop" aria-label="Favoritos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg></button>
+      <button class="noop cart" aria-label="Carro"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2.2l2.2 10.5h10.2L20 7H6.4"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg><b id="cartN">0</b></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ NUEVO: PARA TI ============ -->
+  <section class="parati" aria-labelledby="ptTitle">
+    <div class="pt-eyebrow">Para ti</div>
+    <h1 class="pt-title" id="ptTitle">Hola, Cami</h1>
+    <p class="pt-sub">Elegidos para ti, en tu talla y con stock en tu tienda.</p>
+    <div class="pt-chips">
+      <span class="chip">Tu talla: 38 pantalones · S tops</span>
+      <span class="chip"><span class="dot"></span>Tu tienda: Mall Plaza Egaña</span>
+    </div>
+
+    <div class="pt-grid" id="ptGrid"></div>
+
+    <div class="pt-foot">
+      <span>Tu talla viene de lo que te probaste en tienda.</span>
+      <a href="../probador.html">Ver mi probador →</a>
+    </div>
+  </section>
+
+  <!-- ============ HOME RAINDOOR ============ -->
+  <section class="hero">
+    <picture>
+      <source media="(min-width:800px)" srcset="https://www.raindoor.cl/cdn/shop/files/01_PPAL_DESK_1.webp">
+      <img src="https://www.raindoor.cl/cdn/shop/files/01_PPAL_MOBILE_7.webp" alt="Campaña Black Raindoor">
+    </picture>
+    <div class="txt">
+      <div class="k">HASTA 50% OFF</div>
+      <h2>BLACK RAINDOOR</h2>
+      <a class="shop noop" href="#">SHOP NOW</a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h3>Categorías Raindoor</h3><a class="noop" href="#">Ver todo el catálogo</a></div>
+    <div class="cats">
+      <a class="cat noop" href="#"><img src="https://www.raindoor.cl/cdn/shop/files/CALUGA_PANTS_24991.webp" alt="" loading="lazy"><span>Pantalones Seleccionados</span></a>
+      <a class="cat noop" href="#"><img src="https://www.raindoor.cl/cdn/shop/files/CALUGA_TOPS_40_OFF_dfb1eaf0-449d-46d1-b7f3-fdc6d12c9d4a.webp" alt="" loading="lazy"><span>Blusas, Poleras y Vest</span></a>
+      <a class="cat noop" href="#"><img src="https://www.raindoor.cl/cdn/shop/files/CALUGA_FALDAS_30_OFF_c662517f-bd53-4edc-a9ff-20e3593cfa31.webp" alt="" loading="lazy"><span>Falda, Short y Vestidos</span></a>
+    </div>
+  </section>
+
+  <!-- NUEVO: lo que escaneó en tienda y no se llevó -->
+  <section class="sec" id="seen" hidden>
+    <div class="sec-h"><h3>Lo que viste en tienda</h3><a class="noop" href="#">Ver todo</a></div>
+    <p class="sec-p">Te las probaste, pero no te las llevaste. Aquí están, en tu talla.</p>
+    <div class="rail" id="seenList"></div>
+  </section>
+
+  <div class="black">
+    <section class="sec">
+      <div class="sec-h"><h3>Black Raindoor</h3><a class="noop" href="#">Ver todo</a></div>
+      <div class="rail" id="rail"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="cols">
+      <div><b>Ayuda</b>Mi pedido<br>Cambios y devoluciones<br>Guía de tallas</div>
+      <div><b>Raindoor</b>Tiendas<br>Ambassador<br>Editoriales</div>
+    </div>
+    <div class="flow">Pantallas del prototipo: <a href="../index.html">Activar</a> · <a href="../prenda.html">Prenda</a> · <a href="../probador.html">Mi probador</a> · <a href="../drop.html">Drop</a></div>
+    <div class="note">Prototipo académico · UAI · Grupo 2 · No es el sitio oficial · Datos simulados</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../store.js?v=5"></script>
+<script>
+  const IMG = 'https://www.raindoor.cl/cdn/shop/files/';
+  const clp = n => '$' + n.toLocaleString('es-CL');
+  const toastEl = document.getElementById('toast'); let tt;
+  function toast(m){ toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>toastEl.classList.remove('show'), 2400); }
+
+  // ---- Para ti: productos en la talla de Cami (datos simulados) ----
+  const paraTi = [
+    { n:'Pantalón Plisado Denim Indigo', img:'totallook_8534300e-c33e-4efc-b441-4704fd24bd8e.jpg', antes:42990, ahora:24990, talla:'38', stock:'Hay en tu tienda', low:false, why:'Parecido al jean que te probaste' },
+    { n:'Top Cuadrado Bordado White',    img:'frente_ecbe7113-f6fe-4b82-ae65-341f327331f4.jpg',      antes:39990, ahora:23990, talla:'S',  stock:'Quedan 2', low:true, why:'Combina con tu jean mom' },
+    { n:'Pantalón Sastrero Balloon',     img:'totallook_56f075c3-e5c8-447b-ac0a-35026252402b.jpg', antes:59990, ahora:34990, talla:'38', stock:'Hay en tu tienda', low:false, why:'Tiro medio, como te gusta' },
+    { n:'Top Strapless Panal White',     img:'frente-2_17f32af9-081a-474b-812f-849f0cd9da05.jpg',   antes:39990, ahora:23990, talla:'S',  stock:'Hay en tu tienda', low:false, why:'Combina con tu jean mom' }
+  ];
+  const pct = p => '-' + Math.floor((1 - p.ahora / p.antes) * 100) + '%';
+  document.getElementById('ptGrid').innerHTML = paraTi.map((p,i) => `
+    <article class="card">
+      <div class="pic">
+        <span class="stock ${p.low ? 'low' : ''}">${p.stock}</span>
+        <span class="off">${pct(p)}</span>
+        <img src="${IMG + p.img}" alt="${p.n}" loading="lazy">
+      </div>
+      <div class="n">${p.n}</div>
+      <div class="p"><s>${clp(p.antes)}</s>${clp(p.ahora)}</div>
+      <div class="tl">Tu talla ${p.talla} ✓</div>
+      <div class="why">${p.why}</div>
+      <div class="acts">
+        <button class="btn main" data-res="${i}">Reservar en tienda</button>
+        <button class="btn out" data-buy="${i}">Comprar online</button>
+      </div>
+    </article>`).join('');
+
+  let carro = 0;
+  document.getElementById('ptGrid').addEventListener('click', e => {
+    const r = e.target.closest('[data-res]'), b = e.target.closest('[data-buy]');
+    if (r) { const p = paraTi[r.dataset.res]; toast(`Reservado: ${p.n} talla ${p.talla}. Te esperamos en Plaza Egaña (simulado)`); }
+    if (b) { const p = paraTi[b.dataset.buy]; carro++; document.getElementById('cartN').textContent = carro; toast(`Agregado al carro en talla ${p.talla} (simulado)`); }
+  });
+
+  // ---- Lo que viste en tienda (escaneado y no comprado) ----
+  // las 5 prendas del prototipo aparecen siempre; si una se marcó como comprada, sale de aquí
+  const BASE = [
+    { id:'jeans',    n:'Jeans Mom Tiro Alto · Celeste', foto:'img/prenda.jpg',            precio:34990, talla:'38', tienda:'Mall Plaza Egaña' },
+    { id:'chaqueta', n:'Chaqueta Denim Oversize',       foto:'img/chaqueta.jpg',          precio:39990, talla:'S',  tienda:'Mall Plaza Egaña' },
+    { id:'falda',    n:'Falda Midi Denim Blanca',       foto:'img/drop-falda-midi.jpg',   precio:27990, talla:'38', tienda:'Mall Plaza Egaña' },
+    { id:'bomber',   n:'Bomber Terracota',              foto:'img/drop-bomber.jpg',       precio:44990, talla:'S',  tienda:'Mall Plaza Egaña' },
+    { id:'cargo',    n:'Cargo Jogger Rosado',           foto:'img/drop-cargo-rosado.jpg', precio:32990, talla:'38', tienda:'Mall Plaza Egaña' }
+  ];
+  const guardadas = window.Probador ? Probador.items() : [];
+  const vistas = BASE.map(b => Object.assign({ fecha:new Date().toISOString(), fit:null, comprado:false }, b, guardadas.find(g => g.id === b.id) || {}))
+    .filter(i => !i.comprado);
+  if (vistas.length) {
+    document.getElementById('seen').hidden = false;
+    document.getElementById('seenList').innerHTML = vistas.map((p, i) => `
+      <article class="card">
+        <div class="pic">
+          <span class="stock seen-tag">Te la probaste</span>
+          <img src="../${p.foto}" alt="${p.n}" loading="lazy">
+        </div>
+        <div class="n">${p.n}</div>
+        <div class="p">${clp(p.precio)}</div>
+        <div class="tl">Tu talla ${p.talla} ✓${p.fit ? ' · te quedó ' + p.fit : ''}</div>
+        <div class="why">${Probador.cuando(p.fecha)} en ${p.tienda}</div>
+        <button class="btn out sm" data-sbuy="${i}">Comprar online</button>
+      </article>`).join('');
+    document.getElementById('seenList').addEventListener('click', e => {
+      const b = e.target.closest('[data-sbuy]'); if (!b) return;
+      const p = vistas[b.dataset.sbuy]; carro++; document.getElementById('cartN').textContent = carro;
+      toast(`Agregado al carro en talla ${p.talla} (simulado)`);
+    });
+  }
+
+  // ---- Riel Black Raindoor (home normal) ----
+  const black = [
+    { n:'Pantalón Plisado Denim Indigo', img:'totallook_8534300e-c33e-4efc-b441-4704fd24bd8e.jpg', antes:42990, ahora:24990, s:['32','34','36','38','40','42','44'] },
+    { n:'Top Cuadrado Bordado White',    img:'frente_ecbe7113-f6fe-4b82-ae65-341f327331f4.jpg',      antes:39990, ahora:23990, s:['XXS','XS','S','M','L'] },
+    { n:'Pantalón Sastrero Balloon',     img:'totallook_56f075c3-e5c8-447b-ac0a-35026252402b.jpg', antes:59990, ahora:34990, s:['32','34','36','38','40','42','44'] },
+    { n:'Top Strapless Panal White',     img:'frente-2_17f32af9-081a-474b-812f-849f0cd9da05.jpg',   antes:39990, ahora:23990, s:['XXS','XS','S','M','L'] }
+  ];
+  document.getElementById('rail').innerHTML = black.map(p => `
+    <article class="card">
+      <div class="pic"><span class="off" style="top:8px;bottom:auto">${pct(p)}</span><img src="${IMG + p.img}" alt="${p.n}" loading="lazy"></div>
+      <div class="n">${p.n}</div>
+      <div class="p"><s>${clp(p.antes)}</s>${clp(p.ahora)}</div>
+      <div class="sizes">${p.s.map(x => `<i>${x}</i>`).join('')}</div>
+    </article>`).join('');
+
+  // ---- el resto del home no navega ----
+  document.querySelectorAll('.noop').forEach(el => el.addEventListener('click', e => { e.preventDefault(); }));
+</script>
+</body>
+</html>

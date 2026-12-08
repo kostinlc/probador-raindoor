@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2EFEA">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Probador">
+<title>Probador · Activa tu cuenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=9">
+<style>
+  .cta{padding-top:16px}
+  .acc{display:grid;gap:12px}
+  .fld{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+  .fld small{font-weight:400;color:var(--ink-3)}
+  .fld input{height:46px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);border-radius:0;-webkit-appearance:none}
+  .fld input:focus{outline:2px solid var(--brown);outline-offset:-1px}
+  .fld input.err{border-color:var(--rust)}
+  .why-rut{font-size:12.5px;color:var(--ink-2);margin-top:-4px}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2)}
+  .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--brown)}
+  .chk.err span{color:var(--rust)}
+  .cta .btn-ghost{margin-top:2px}
+  body{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand"><img src="https://www.raindoor.cl/cdn/shop/files/logo_cafe.png?width=300" alt="Raindoor" width="90" height="18"><em>Probador</em></span>
+    <span class="tag-proto">Simulado</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <img src="img/activa.jpg" alt="Clienta sonriendo en el probador de una tienda" width="900" height="1100">
+    <div class="shade"></div>
+    <div class="headline">
+      <div class="big">Tu<br>probador</div>
+      <p style="margin-top:12px;font-size:15px;opacity:.9">Lo que te pruebas queda guardado. Así sabes tu talla cuando compres online.</p>
+    </div>
+  </div>
+
+  <section style="padding-top:24px">
+    <div class="sec-h"><h3>Con tu cuenta Raindoor</h3></div>
+    <div class="perks">
+      <div class="perk">
+        <div class="num">38</div>
+        <div><b>Tu talla, en cada modelo</b><span>Lo que te pruebas aquí lo ves en raindoor.cl, en tu talla. Sin adivinar.</span></div>
+      </div>
+      <div class="perk">
+        <div class="num">1</div>
+        <div><b>Una sola Raindoor</b><span>Lo que guardas en la web te espera en el probador, y lo de la tienda te espera en la web.</span></div>
+      </div>
+      <div class="perk">
+        <div class="num">48h</div>
+        <div><b>Acceso anticipado al drop</b><span>Ves lo nuevo antes que todas, filtrado en tu talla.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form">
+    <div class="sec-h"><h3>Actívala en 10 segundos</h3></div>
+    <div class="box acc">
+      <label class="fld"><span>Tu correo</span>
+        <input type="email" id="correo" inputmode="email" autocomplete="email" placeholder="cami@correo.cl"></label>
+      <label class="fld"><span>RUT <small>opcional</small></span>
+        <input type="text" id="rut" inputmode="text" autocomplete="off" placeholder="12.345.678-9"></label>
+      <p class="why-rut">El RUT es el mismo que das en caja: así lo que compras en tienda también aparece en tu cuenta.</p>
+      <label class="chk"><input type="checkbox" id="ok"> <span>Acepto que Raindoor guarde lo que escaneo y compro para mostrarme mi talla. Lo puedo borrar cuando quiera.</span></label>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h3>Cómo funciona</h3></div>
+    <ol class="steps">
+      <li>Escaneas la etiqueta de lo que te pruebas.</li>
+      <li>Ves cómo le queda a clientas reales, con su talla.</li>
+      <li>Tu talla queda en tu cuenta: la web y la tienda la conocen.</li>
+    </ol>
+  </section>
+
+  <div class="privacy">
+    <b>Tú decides.</b> Solo queda guardado lo que te probaste o compraste. Lo puedes borrar cuando quieras.
+  </div>
+
+  <footer>Prototipo académico · UAI
+    <nav class="screens" aria-label="Pantallas del prototipo">
+      <a href="index.html" data-keep-v aria-current="page">1</a><a href="prenda.html" data-keep-v>2</a><a href="guardado.html" data-keep-v>3</a><a href="probador.html" data-keep-v>4</a><a href="tienda/">Web</a><a href="drop.html" data-keep-v>5</a>
+    </nav>
+  </footer>
+</main>
+
+<div class="cta">
+  <div class="wrap">
+    <button class="btn btn-main" id="activar">Activar mi cuenta</button>
+    <a class="btn btn-ghost" href="prenda.html" id="ahoraNo">Ahora no, solo quiero mirar</a>
+  </div>
+</div>
+
+<script src="app.js?v=9"></script>
+<script src="store.js?v=9"></script>
+<script src="registro.js?v=9"></script>
+<script>
+  // vuelve a la prenda que escaneó (viene en ?next=); si no, al jeans
+  const next = new URLSearchParams(location.search).get('next') || 'prenda.html';
+  const seguro = (/^prenda\.html(\?[\w=&%.-]*)?$/.test(next) ? next : 'prenda.html').replace(/&src=qr|src=qr&?/, '');
+  document.getElementById('ahoraNo').href = seguro;
+  document.getElementById('ahoraNo').addEventListener('click', () => {
+    Probador.setCuenta({ activa: false }); Reg.log('ahora_no', '');
+  });
+  const correo = document.getElementById('correo'), rut = document.getElementById('rut'), ok = document.getElementById('ok');
+  document.getElementById('activar').addEventListener('click', () => {
+    const bienCorreo = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo.value.trim());
+    correo.classList.toggle('err', !bienCorreo);
+    ok.closest('.chk').classList.toggle('err', !ok.checked);
+    if (!bienCorreo || !ok.checked) {
+      Reg.log('activar_incompleto', (bienCorreo ? '' : 'sin correo ') + (ok.checked ? '' : 'sin consentimiento'));
+      toast(!bienCorreo ? 'Falta tu correo' : 'Falta aceptar para guardar tu talla');
+      (bienCorreo ? ok : correo).focus(); return;
+    }
+    Probador.setCuenta({ activa: true, correo: correo.value.trim(), rut: rut.value.trim() || null });
+    Reg.log('activar', rut.value.trim() ? 'con RUT' : 'solo correo');
+    toast('Cuenta activa ✓');
+    setTimeout(() => location.href = seguro, 500);
+  });
+</script>
+</body>
+</html>
